@@ -1,0 +1,27 @@
+{
+  "gold": "Let me confirm that code. I have C as in cat, N as in Nancy, 6 2 2 6 2 0 6.",
+  "predicted": "Let me confirm that code. I have Susan Kat and is in Nancy six two two six two zero six.",
+  "unintelligible": false,
+  "wer": 0.2727272727272727,
+  "werEdits": 6,
+  "werRefWords": 22,
+  "werNormalizedGold": "let me confirm that code i have c as in cat n as in nancy six two two six two zero six",
+  "werNormalizedPredicted": "let me confirm that code i have susan kat and is in nancy six two two six two zero six",
+  "significantWer": 1,
+  "majorErrorsCount": 2,
+  "totalWordsCount": 22,
+  "sigWerNormalizedGold": "let me confirm that code i have c as in cat n as in nancy six two two six two zero six",
+  "sigWerNormalizedPredicted": "let me confirm that code i have susan kat and is in nancy six two two six two zero six",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: 'c' to 'susan' at position 7",
+      "reason": "The expected letter 'c' (as in cat) is replaced by the word 'susan', which is not a letter and changes the intended code. This is a significant error as it alters the code being confirmed.",
+      "score": 1
+    },
+    {
+      "error": "Deletion: 'n' at position 11",
+      "reason": "The expected letter 'n' (as in nancy) is replaced by 'is', which is not a letter and changes the code. This is a significant error.",
+      "score": 1
+    }
+  ]
+}
