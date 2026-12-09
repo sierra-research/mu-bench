@@ -148,10 +148,10 @@ Requires `scoring/prompts.py` (from GitHub secret) and `OPENAI_API_KEY`. In CI, 
 | `lint.yml` | PR touching `scripts/`, `scoring/`, or `leaderboard/` | Runs ruff (Python) and eslint (JS) |
 | `validate-submission.yml` | Any PR | Validates raw submission changes, or passes when there are none |
 | `score-submission.yml` | `/score` comment on PR | Normalizes, scores, posts results as PR comment |
-| `post-merge-score.yml` | Submission PR merged to main, or manual dispatch with `submission_pr` | Re-scores and publishes a results branch with a PR link |
-| `deploy-leaderboard.yml` | Relevant push or PR merge to main, or manual dispatch | Builds and deploys leaderboard to GitHub Pages |
+| `post-merge-score.yml` | Push to main touching `submissions/raw/`, or manual dispatch with `submission_pr` | Re-scores and publishes a results branch with a PR link |
+| `deploy-leaderboard.yml` | Push to main touching `leaderboard/` or `results/leaderboard.json`, or manual dispatch | Builds and deploys leaderboard to GitHub Pages |
 
-The full scoring pipeline on merge: `post-merge-score.yml` runs normalize → score → update_leaderboard → results branch. Open a PR from the link in the run summary, then merge it after CI and Socket checks pass. The closed-PR deployment trigger inspects the merge diff without GitHub path filters, so large results commits still deploy. To recover a failed submission run after a workflow fix, manually dispatch Post-Merge Score with the original merged submission PR number (`submission_pr`); rerunning an old run uses its old workflow definition.
+The full scoring pipeline on merge: `post-merge-score.yml` runs normalize → score → update_leaderboard → results branch. Open a PR from the link in the run summary, then merge it after CI and Socket checks pass. Both post-merge workflows trigger on `push` to main (GitHub restricts `pull_request_target` on public repos by default, and it now fails at startup): each inspects the pushed merge diff in its first job rather than through an event path filter, so large results commits still deploy. `post-merge-score.yml` maps the merge commit back to its PR and scores only a push that touches `submissions/raw/`, which keeps its own results merges from re-triggering it. To recover a failed submission run after a workflow fix, manually dispatch Post-Merge Score with the original merged submission PR number (`submission_pr`); rerunning an old run uses its old workflow definition.
 
 The scoring app needs `contents:write` for branch pushes. Organization policy prohibits Actions-created PRs, so the workflow publishes a compare link for a maintainer to open the results PR. This starts normal PR CI and Socket checks without changing organization or repository security settings.
 
