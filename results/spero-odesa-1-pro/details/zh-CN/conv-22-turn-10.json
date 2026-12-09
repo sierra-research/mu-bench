@@ -1,0 +1,27 @@
+{
+  "gold": "C N 4 8 2。",
+  "predicted": "C N S R",
+  "unintelligible": false,
+  "wer": 0.6,
+  "werEdits": 3,
+  "werRefWords": 5,
+  "werNormalizedGold": "c n 四 八 二",
+  "werNormalizedPredicted": "c n s r",
+  "significantWer": 1,
+  "majorErrorsCount": 2,
+  "totalWordsCount": 5,
+  "sigWerNormalizedGold": "c n 四 八 二",
+  "sigWerNormalizedPredicted": "c n s r",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: '四' to 's' at position 2",
+      "reason": "'四' is the Chinese character for 'four', while 's' is a Latin letter with no semantic equivalence. This substitution makes the transcription incoherent and changes the meaning significantly.",
+      "score": 1
+    },
+    {
+      "error": "Deletion: '二' at position 4",
+      "reason": "'二' is the Chinese character for 'two', and its omission removes important information from the sequence, significantly altering the meaning.",
+      "score": 1
+    }
+  ]
+}

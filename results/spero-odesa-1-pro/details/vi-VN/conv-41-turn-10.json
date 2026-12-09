@@ -1,0 +1,27 @@
+{
+  "gold": "Chưa phải. Số điện thoại là cộng 84 1 2. Xin đọc lại. Cộng 84 9 1 1 2 3 4 5 6 7 8.",
+  "predicted": "um, chưa phải. Số điện thoại là cộng 84 12 xin đọc lại cộng 84 91 12345678.",
+  "unintelligible": false,
+  "wer": 0.06896551724137931,
+  "werEdits": 2,
+  "werRefWords": 29,
+  "werNormalizedGold": "chưa phải số điện thoại là cộng tám mươi bốn một hai xin đọc lại cộng tám mươi bốn chín một một hai ba bốn năm sáu bảy tám",
+  "werNormalizedPredicted": "chưa phải số điện thoại là cộng tám mươi bốn mười hai xin đọc lại cộng tám mươi bốn chín mươi một một hai ba bốn năm sáu bảy tám",
+  "significantWer": 1,
+  "majorErrorsCount": 2,
+  "totalWordsCount": 29,
+  "sigWerNormalizedGold": "chưa phải số điện thoại là cộng tám mươi bốn một hai xin đọc lại cộng tám mươi bốn chín một một hai ba bốn năm sáu bảy tám",
+  "sigWerNormalizedPredicted": "chưa phải số điện thoại là cộng tám mươi bốn mười hai xin đọc lại cộng tám mươi bốn chín mươi một một hai ba bốn năm sáu bảy tám",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: 'một' to 'mười' at position 10",
+      "reason": "'một hai' (one two) is a sequence of digits in a phone number, but 'mười hai' (twelve) changes the intended digits, resulting in a different phone number. This is a significant error as it alters the information conveyed.",
+      "score": 1
+    },
+    {
+      "error": "Insertion: 'mươi' at position 20",
+      "reason": "'chín một một hai' (9112) is a sequence of digits, but 'chín mươi một một hai' (ninety one one two) changes the digit sequence, resulting in a different phone number. This is a significant error as it alters the intended phone number.",
+      "score": 1
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "gold": "Evet, değil şöyle, Ahmet Arslan dediniz ama Ahmet ve Arslan arasında nokta olacak. Ahmet nokta Arslan.",
+  "predicted": "Evet yalnız değil. Şöyle Ahmet Arslan dediğiniz zaman Ahmet ile Arslan arasında nokta olacak. Ahmet nokta Arslan.",
+  "unintelligible": false,
+  "wer": 0.3333333333333333,
+  "werEdits": 5,
+  "werRefWords": 15,
+  "werNormalizedGold": "evet değil ahmet arslan dediniz ama ahmet ve arslan arasında nokta olacak ahmet nokta arslan",
+  "werNormalizedPredicted": "evet yalnız değil şöyle ahmet arslan dediğiniz zaman ahmet ile arslan arasında nokta olacak ahmet nokta arslan",
+  "significantWer": 0,
+  "majorErrorsCount": 0,
+  "totalWordsCount": 15,
+  "sigWerNormalizedGold": "evet değil ahmet arslan dediniz ama ahmet ve arslan arasında nokta olacak ahmet nokta arslan",
+  "sigWerNormalizedPredicted": "evet yalnız değil şöyle ahmet arslan dediğiniz zaman ahmet ile arslan arasında nokta olacak ahmet nokta arslan",
+  "sigWerErrors": [
+    {
+      "error": "Insertion: 'yalnız' at position 1",
+      "reason": "'yalnız' (meaning 'only' or 'just') adds a nuance but does not significantly change the overall meaning of the sentence.",
+      "score": 2
+    },
+    {
+      "error": "Insertion: 'şöyle' at position 2",
+      "reason": "'şöyle' (meaning 'like this' or 'as follows') introduces a clarification but does not derail the meaning of the sentence.",
+      "score": 2
+    },
+    {
+      "error": "Substitution: 'dediniz' to 'dediğiniz' at position 4",
+      "reason": "Both forms refer to 'you said', with 'dediğiniz' being a participle form. The meaning is preserved.",
+      "score": 3
+    },
+    {
+      "error": "Substitution: 've' to 'ile' at position 7",
+      "reason": "'ve' means 'and', 'ile' means 'with'. In this context, both connect 'ahmet' and 'arslan', so the meaning is not significantly changed.",
+      "score": 3
+    }
+  ]
+}

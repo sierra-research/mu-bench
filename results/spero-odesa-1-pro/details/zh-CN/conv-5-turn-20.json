@@ -1,0 +1,27 @@
+{
+  "gold": "是君玲 at email dot com。",
+  "predicted": "是: jyunling@email.com",
+  "unintelligible": false,
+  "wer": 0.2857142857142857,
+  "werEdits": 2,
+  "werRefWords": 7,
+  "werNormalizedGold": "是君玲 at email dot com",
+  "werNormalizedPredicted": "是 jyunling at email dot com",
+  "significantWer": 1,
+  "majorErrorsCount": 1,
+  "totalWordsCount": 7,
+  "sigWerNormalizedGold": "是 君 玲 at email dot com",
+  "sigWerNormalizedPredicted": "是 jyunling at email dot com",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: '君' to 'jyunling' at position 1",
+      "reason": "'君' is a single Chinese character, while 'jyunling' is a romanized string that appears to combine both '君' and '玲'. This substitution changes the representation from Chinese characters to a romanized form, which could cause confusion or loss of clarity, especially if the context requires the original characters. However, the intended meaning (the name) may still be recoverable if the romanization is accurate.",
+      "score": 2
+    },
+    {
+      "error": "Deletion: '玲' at position 2",
+      "reason": "'玲' is omitted in the actual transcription, which means the full name is not properly represented. This is a significant error as it results in an incomplete or incorrect name, which could lead to misidentification or failed communication, especially in contexts like email addresses.",
+      "score": 1
+    }
+  ]
+}

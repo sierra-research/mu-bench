@@ -1,0 +1,27 @@
+{
+  "gold": "Email là minh chấm trần a còng email chấm com.",
+  "predicted": "email là minh.tran@gmail.com",
+  "unintelligible": false,
+  "wer": 0.2,
+  "werEdits": 2,
+  "werRefWords": 10,
+  "werNormalizedGold": "email là minh chấm trần a còng email chấm com",
+  "werNormalizedPredicted": "email là minh chấm tran a còng gmail chấm com",
+  "significantWer": 1,
+  "majorErrorsCount": 1,
+  "totalWordsCount": 10,
+  "sigWerNormalizedGold": "email là minh chấm trần a còng email chấm com",
+  "sigWerNormalizedPredicted": "email là minh chấm tran a còng gmail chấm com",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: 'trần' to 'tran' at position 4",
+      "reason": "'trần' is a Vietnamese name with a diacritic, while 'tran' is the same name without the diacritic. In Vietnamese, this changes the pronunciation but the meaning is still clear and refers to the same name. This is a minor error.",
+      "score": 2
+    },
+    {
+      "error": "Substitution: 'email' to 'gmail' at position 7",
+      "reason": "Changing the domain from 'email' to 'gmail' changes the actual email address, which is significant as it would result in a different recipient. This is a significant error.",
+      "score": 1
+    }
+  ]
+}

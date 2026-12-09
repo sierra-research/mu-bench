@@ -1,0 +1,32 @@
+{
+  "gold": "Tôi muốn hỏi là cái sao kê này tôi muốn in ra bản giấy có được không?",
+  "predicted": "em muốn hỏi là cái a sao kê này tôi mới in ra bản giấy có được không?",
+  "unintelligible": false,
+  "wer": 0.17647058823529413,
+  "werEdits": 3,
+  "werRefWords": 17,
+  "werNormalizedGold": "tôi muốn hỏi là cái sao kê này tôi muốn in ra bản giấy có được không",
+  "werNormalizedPredicted": "em muốn hỏi là cái a sao kê này tôi mới in ra bản giấy có được không",
+  "significantWer": 1,
+  "majorErrorsCount": 1,
+  "totalWordsCount": 17,
+  "sigWerNormalizedGold": "tôi muốn hỏi là cái sao kê này tôi muốn in ra bản giấy có được không",
+  "sigWerNormalizedPredicted": "em muốn hỏi là cái a sao kê này tôi mới in ra bản giấy có được không",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: 'tôi' to 'em' at position 0",
+      "reason": "'tôi' (I) and 'em' (younger person/I) are different pronouns in Vietnamese, but in context, both can refer to the speaker and do not significantly change the meaning of the sentence.",
+      "score": 2
+    },
+    {
+      "error": "Insertion: 'a' at position 5",
+      "reason": "The insertion of 'a' is a minor filler and does not affect the meaning of the sentence.",
+      "score": 2
+    },
+    {
+      "error": "Substitution: 'muốn' to 'mới' at position 9",
+      "reason": "'muốn' means 'want' and 'mới' means 'just' or 'recently'; this changes the meaning of the sentence from 'I want to print' to 'I just printed', which is a significant change in intent.",
+      "score": 1
+    }
+  ]
+}

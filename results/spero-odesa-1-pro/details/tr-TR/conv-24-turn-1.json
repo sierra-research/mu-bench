@@ -1,0 +1,32 @@
+{
+  "gold": "O zaman kredi kartımın, kart numarası ve son ödeme. Bir saniye beni bir dinleyebilir misin? Kredi kartımın numarasını, bir de kredi kartımın, bir saniye beni dinler misin? O zaman son ödeme tarihini öğrenebilir miyim?",
+  "predicted": "O zaman kredi kartımın banka kart numarası ve son ödeme... bir saniye beni bir dinleyebilir misiniz? Kredi kartımın numarasını bir de eee kredi kartımın bir saniye beni dinler misiniz? O zaman son o zaman son ödeme tarihini öğrenebilir miyim?",
+  "unintelligible": false,
+  "wer": 0.17647058823529413,
+  "werEdits": 6,
+  "werRefWords": 34,
+  "werNormalizedGold": "o zaman kredi kartımın kart numarası ve son ödeme bir saniye beni bir dinleyebilir misin kredi kartımın numarasını bir de kredi kartımın bir saniye beni dinler misin o zaman son ödeme tarihini öğrenebilir miyim",
+  "werNormalizedPredicted": "o zaman kredi kartımın banka kart numarası ve son ödeme bir saniye beni bir dinleyebilir misiniz kredi kartımın numarasını bir de kredi kartımın bir saniye beni dinler misiniz o zaman son o zaman son ödeme tarihini öğrenebilir miyim",
+  "significantWer": 0,
+  "majorErrorsCount": 0,
+  "totalWordsCount": 34,
+  "sigWerNormalizedGold": "o zaman kredi kartımın kart numarası ve son ödeme bir saniye beni bir dinleyebilir misin kredi kartımın numarasını bir de kredi kartımın bir saniye beni dinler misin o zaman son ödeme tarihini öğrenebilir miyim",
+  "sigWerNormalizedPredicted": "o zaman kredi kartımın banka kart numarası ve son ödeme bir saniye beni bir dinleyebilir misiniz kredi kartımın numarasını bir de kredi kartımın bir saniye beni dinler misiniz o zaman son o zaman son ödeme tarihini öğrenebilir miyim",
+  "sigWerErrors": [
+    {
+      "error": "Insertion: 'banka' at position 4",
+      "reason": "'banka' (bank) is inserted before 'kart numarası' (card number), which adds unnecessary information but does not change the overall meaning of the sentence.",
+      "score": 2
+    },
+    {
+      "error": "Substitution: 'misin' to 'misiniz' at position 14",
+      "reason": "'misin' is informal singular, 'misiniz' is formal/plural; this is a minor formality difference and does not change the meaning.",
+      "score": 3
+    },
+    {
+      "error": "Substitution: 'misin' to 'son' at position 26",
+      "reason": "Extra 'misiniz' (formal/plural 'can you') is inserted, which is redundant but does not change the meaning.",
+      "score": 2
+    }
+  ]
+}

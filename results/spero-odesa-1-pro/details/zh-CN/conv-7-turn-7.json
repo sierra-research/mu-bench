@@ -1,0 +1,32 @@
+{
+  "gold": "你再说我的追踪号码。",
+  "predicted": "你在说我的瑞总号码吗？",
+  "unintelligible": false,
+  "wer": 0.4444444444444444,
+  "werEdits": 4,
+  "werRefWords": 9,
+  "werNormalizedGold": "你再说我的追踪号码",
+  "werNormalizedPredicted": "你在说我的瑞总号码吗",
+  "significantWer": 1,
+  "majorErrorsCount": 1,
+  "totalWordsCount": 9,
+  "sigWerNormalizedGold": "你 再 说 我 的 追 踪 号 码",
+  "sigWerNormalizedPredicted": "你 在 说 我 的 瑞 总 号 码 吗",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: '再' to '在' at position 1",
+      "reason": "These are different characters with different meanings ('again' vs. 'at'), but in this context, the sentence remains understandable and the overall meaning is not significantly changed.",
+      "score": 2
+    },
+    {
+      "error": "Substitution: '追' to '瑞' at position 5",
+      "reason": "'追踪' means 'tracking', while '瑞总' is not a meaningful phrase in this context and changes the meaning of the sentence, making it incoherent.",
+      "score": 1
+    },
+    {
+      "error": "Insertion: '吗' at position 9",
+      "reason": "Adding '吗' turns the sentence into a question, but does not significantly change the core meaning of the sentence.",
+      "score": 2
+    }
+  ]
+}

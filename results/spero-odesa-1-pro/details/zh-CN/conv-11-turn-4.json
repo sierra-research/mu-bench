@@ -1,0 +1,27 @@
+{
+  "gold": "你说得对，我现在等待新卡。想知道它的状态。",
+  "predicted": "嗯，你说的对，我现在正在也新卡，想知道他的状态。",
+  "unintelligible": false,
+  "wer": 0.2222222222222222,
+  "werEdits": 4,
+  "werRefWords": 18,
+  "werNormalizedGold": "你说得对 我现在等待新卡 想知道它的状态",
+  "werNormalizedPredicted": "你说得对 我现在正在也新卡 想知道他的状态",
+  "significantWer": 1,
+  "majorErrorsCount": 1,
+  "totalWordsCount": 18,
+  "sigWerNormalizedGold": "你 说 得 对 我 现 在 等 待 新 卡 想 知 道 它 的 状 态",
+  "sigWerNormalizedPredicted": "你 说 得 对 我 现 在 正 在 也 新 卡 想 知 道 他 的 状 态",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: '等' to '在' at position 7",
+      "reason": "The insertion of '正' (indicating ongoing action) does not change the overall meaning of the sentence, as '正在等待' (currently waiting) is a common phrase and still conveys the same intent.",
+      "score": 2
+    },
+    {
+      "error": "Substitution: '它' to '他' at position 14",
+      "reason": "Replacing '等' (wait) with '在' (at/in/on) disrupts the verb phrase and makes the sentence less coherent, as '正在也新卡' is not a meaningful phrase in Chinese.",
+      "score": 1
+    }
+  ]
+}

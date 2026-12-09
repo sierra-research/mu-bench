@@ -1,0 +1,32 @@
+{
+  "gold": "对呀，但是我已经说了我的邮箱地址是美玲 at email dot com。",
+  "predicted": "对呀，但是我已经说了，我的邮箱地址是 mailing @email com。",
+  "unintelligible": false,
+  "wer": 0.13636363636363635,
+  "werEdits": 3,
+  "werRefWords": 22,
+  "werNormalizedGold": "对呀 但是我已经说了我的邮箱地址是美玲 at email dot com",
+  "werNormalizedPredicted": "对呀 但是我已经说了 我的邮箱地址是 mailing at email com",
+  "significantWer": 1,
+  "majorErrorsCount": 3,
+  "totalWordsCount": 22,
+  "sigWerNormalizedGold": "对 呀 但 是 我 已 经 说 了 我 的 邮 箱 地 址 是 美 玲 at email dot com",
+  "sigWerNormalizedPredicted": "对 呀 但 是 我 已 经 说 了 我 的 邮 箱 地 址 是 mailing at email com",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: '美' to 'mailing' at position 16",
+      "reason": "'美' is a Chinese character, likely part of a name, substituted with the English word 'mailing', which is unrelated and changes the meaning of the email address.",
+      "score": 1
+    },
+    {
+      "error": "Deletion: '玲' at position 17",
+      "reason": "'玲' is missing from the actual transcription, which omits part of the name in the email address, making the address incorrect.",
+      "score": 1
+    },
+    {
+      "error": "Deletion: 'dot' at position 20",
+      "reason": "Missing 'dot' in the email address makes the email incomplete and potentially unusable.",
+      "score": 1
+    }
+  ]
+}

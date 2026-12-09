@@ -1,0 +1,27 @@
+{
+  "gold": "林美 at email 点 com。",
+  "predicted": "limmei@emailcom",
+  "unintelligible": false,
+  "wer": 0.3333333333333333,
+  "werEdits": 2,
+  "werRefWords": 6,
+  "werNormalizedGold": "林美 at email 点 com",
+  "werNormalizedPredicted": "limmei at email 点 com",
+  "significantWer": 1,
+  "majorErrorsCount": 2,
+  "totalWordsCount": 6,
+  "sigWerNormalizedGold": "林 美 at email 点 com",
+  "sigWerNormalizedPredicted": "limmei at email 点 com",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: '林' to 'limmei' at position 0",
+      "reason": "'林' is a Chinese character, while 'limmei' is a romanized form that does not directly correspond to the character. This changes the representation and could cause confusion, especially for names or email addresses.",
+      "score": 1
+    },
+    {
+      "error": "Deletion: '美' at position 1",
+      "reason": "The character '美' is missing in the actual transcription, which omits a significant part of the name or identifier, leading to a major loss of information.",
+      "score": 1
+    }
+  ]
+}

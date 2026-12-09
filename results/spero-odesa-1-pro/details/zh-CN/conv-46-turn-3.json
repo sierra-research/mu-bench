@@ -1,0 +1,32 @@
+{
+  "gold": "C C N 0 2 0。",
+  "predicted": "是 C ending Arlin",
+  "unintelligible": false,
+  "wer": 0.8333333333333334,
+  "werEdits": 5,
+  "werRefWords": 6,
+  "werNormalizedGold": "c c n 零 二 零",
+  "werNormalizedPredicted": "是 c ending arlin",
+  "significantWer": 1,
+  "majorErrorsCount": 3,
+  "totalWordsCount": 6,
+  "sigWerNormalizedGold": "c c n 零 二 零",
+  "sigWerNormalizedPredicted": "是 c ending arlin",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: 'c' to '是' at position 0",
+      "reason": "'是' is a Chinese character meaning 'is', while 'c' is a letter; this changes the meaning and is a significant error.",
+      "score": 1
+    },
+    {
+      "error": "Substitution: 'n' to 'ending' at position 2",
+      "reason": "'n' is a single letter, while 'ending' is a completely different word; this substitution makes the transcription incoherent.",
+      "score": 1
+    },
+    {
+      "error": "Deletion: '二' at position 4",
+      "reason": "'二' (Chinese for 'two') is missing, which removes important information from the sequence, significantly altering the meaning.",
+      "score": 1
+    }
+  ]
+}

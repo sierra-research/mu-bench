@@ -1,0 +1,27 @@
+{
+  "gold": "你有什么问题，你有什么问题，为什么听不懂我，你有什么问题，有什么问题？",
+  "predicted": "你有什么问题？你有什么问题？为什么听不懂我？你有什么问题？你有什么问题？让我真的没有耐心。",
+  "unintelligible": false,
+  "wer": 0.3,
+  "werEdits": 9,
+  "werRefWords": 30,
+  "werNormalizedGold": "你有什么问题 你有什么问题 为什么听不懂我 你有什么问题 有什么问题",
+  "werNormalizedPredicted": "你有什么问题 你有什么问题 为什么听不懂我 你有什么问题 你有什么问题 让我真的没有耐心",
+  "significantWer": 1,
+  "majorErrorsCount": 1,
+  "totalWordsCount": 30,
+  "sigWerNormalizedGold": "你 有 什 么 问 题 你 有 什 么 问 题 为 什 么 听 不 懂 我 你 有 什 么 问 题 有 什 么 问 题",
+  "sigWerNormalizedPredicted": "你 有 什 么 问 题 你 有 什 么 问 题 为 什 么 听 不 懂 我 你 有 什 么 问 题 你 有 什 么 问 题 让 我 真 的 没 有 耐 心",
+  "sigWerErrors": [
+    {
+      "error": "Insertion: '你' at position 25",
+      "reason": "The repeated phrase '你 有 什 么 问 题' adds redundancy but does not change the overall meaning of the sentence, as it is a repetition of a previous question.",
+      "score": 2
+    },
+    {
+      "error": "Insertion: '让' at position 30",
+      "reason": "The insertion of '让 我 真 的 没 有 耐 心' ('makes me really have no patience') introduces a new meaning and sentiment not present in the original, significantly altering the intent of the sentence.",
+      "score": 1
+    }
+  ]
+}

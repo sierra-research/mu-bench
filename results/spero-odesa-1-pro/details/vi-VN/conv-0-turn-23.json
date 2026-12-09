@@ -1,0 +1,32 @@
+{
+  "gold": "Vui lòng nghe cho kĩ. Số điện thoại là cộng 84.",
+  "predicted": "Vui lòng nghe cho kỹ số điện thoại là 9814",
+  "unintelligible": false,
+  "wer": 0.23076923076923078,
+  "werEdits": 3,
+  "werRefWords": 13,
+  "werNormalizedGold": "vui lòng nghe cho kĩ số điện thoại là cộng tám mươi bốn",
+  "werNormalizedPredicted": "vui lòng nghe cho kỹ số điện thoại là chín tám một bốn",
+  "significantWer": 1,
+  "majorErrorsCount": 2,
+  "totalWordsCount": 13,
+  "sigWerNormalizedGold": "vui lòng nghe cho kĩ số điện thoại là cộng tám mươi bốn",
+  "sigWerNormalizedPredicted": "vui lòng nghe cho kỹ số điện thoại là chín tám một bốn",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: 'kĩ' to 'kỹ' at position 4",
+      "reason": "'kĩ' and 'kỹ' are variant spellings of the same word in Vietnamese and do not change the meaning in this context.",
+      "score": 3
+    },
+    {
+      "error": "Substitution: 'cộng' to 'chín' at position 9",
+      "reason": "'cộng' means 'plus' or indicates the country code, while 'chín' means 'nine'; this changes the meaning of the phone number significantly.",
+      "score": 1
+    },
+    {
+      "error": "Substitution: 'mươi' to 'một' at position 11",
+      "reason": "'mươi' means 'ten' (as in 'tám mươi bốn' = 84), while 'một' means 'one'; this changes the number being communicated, which is a significant error.",
+      "score": 1
+    }
+  ]
+}

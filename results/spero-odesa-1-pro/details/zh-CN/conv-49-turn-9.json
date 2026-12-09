@@ -1,0 +1,27 @@
+{
+  "gold": "是美玲 at email dot com。",
+  "predicted": "shmeiling@email.com",
+  "unintelligible": false,
+  "wer": 0.42857142857142855,
+  "werEdits": 3,
+  "werRefWords": 7,
+  "werNormalizedGold": "是美玲 at email dot com",
+  "werNormalizedPredicted": "shmeiling at email dot com",
+  "significantWer": 1,
+  "majorErrorsCount": 1,
+  "totalWordsCount": 7,
+  "sigWerNormalizedGold": "是 美 玲 at email dot com",
+  "sigWerNormalizedPredicted": "shmeiling at email dot com",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: '是' to 'shmeiling' at position 0",
+      "reason": "The expected input contains three separate Chinese characters, likely a name, while the actual transcription merges them into a single romanized word. This changes both the language and the representation, making it a significant error as the original meaning and identity are lost.",
+      "score": 1
+    },
+    {
+      "error": "Deletion: '美' at position 1",
+      "reason": "infra_error",
+      "score": 2
+    }
+  ]
+}

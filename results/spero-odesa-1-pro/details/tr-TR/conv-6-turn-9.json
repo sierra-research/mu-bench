@@ -1,0 +1,32 @@
+{
+  "gold": "Yedek kartla ana kartın bir farkı var mıdır acaba? Onu siz bilebiliyor musunuz?",
+  "predicted": "Yedek kartla anakartın bir farkı var mıdır acaba? Bunu siz bilebiliyor musunuz?",
+  "unintelligible": false,
+  "wer": 0.23076923076923078,
+  "werEdits": 3,
+  "werRefWords": 13,
+  "werNormalizedGold": "yedek kartla ana kartın bir farkı var mıdır acaba onu siz bilebiliyor musunuz",
+  "werNormalizedPredicted": "yedek kartla anakartın bir farkı var mıdır acaba bunu siz bilebiliyor musunuz",
+  "significantWer": 1,
+  "majorErrorsCount": 2,
+  "totalWordsCount": 13,
+  "sigWerNormalizedGold": "yedek kartla ana kartın bir farkı var mıdır acaba onu siz bilebiliyor musunuz",
+  "sigWerNormalizedPredicted": "yedek kartla anakartın bir farkı var mıdır acaba bunu siz bilebiliyor musunuz",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: 'ana' to 'anakartın' at position 2",
+      "reason": "'ana' (main) and 'anakartın' (your motherboard) are different words; 'anakartın' is a specific technical term, while 'ana' is just 'main'. This changes the meaning from 'main card' to 'your motherboard', which is a significant change.",
+      "score": 1
+    },
+    {
+      "error": "Deletion: 'kartın' at position 3",
+      "reason": "The word 'kartın' (your card) is omitted in the actual transcription, which, combined with the previous error, changes the meaning from 'main card' to 'your motherboard'. This is a significant error.",
+      "score": 1
+    },
+    {
+      "error": "Substitution: 'onu' to 'bunu' at position 9",
+      "reason": "'onu' (that) and 'bunu' (this) are different demonstratives, but in this context, the overall meaning of the sentence is not significantly changed.",
+      "score": 2
+    }
+  ]
+}

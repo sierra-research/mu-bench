@@ -1,0 +1,27 @@
+{
+  "gold": "没有没有没有，美玲 at email dot com。",
+  "predicted": "没有没有没有。meiling@email.com",
+  "unintelligible": false,
+  "wer": 0.16666666666666666,
+  "werEdits": 2,
+  "werRefWords": 12,
+  "werNormalizedGold": "没有没有没有 美玲 at email dot com",
+  "werNormalizedPredicted": "没有没有没有 meiling at email dot com",
+  "significantWer": 0,
+  "majorErrorsCount": 0,
+  "totalWordsCount": 12,
+  "sigWerNormalizedGold": "没 有 没 有 没 有 美 玲 at email dot com",
+  "sigWerNormalizedPredicted": "没 有 没 有 没 有 meiling at email dot com",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: '美' to 'meiling' at position 6",
+      "reason": "The Chinese character '美' (part of the name 美玲) was replaced with the full pinyin 'meiling', which represents both characters together. While the meaning is preserved (the name is still 'Meiling'), the format has changed from Chinese characters to pinyin, which could be important in some contexts but does not change the meaning.",
+      "score": 2
+    },
+    {
+      "error": "Deletion: '玲' at position 7",
+      "reason": "The character '玲' (the second character of the name 美玲) is missing in the actual transcription, as 'meiling' in pinyin represents both characters together. Since the name is still represented, albeit in a different script, the meaning is preserved, but the transcription is not exact.",
+      "score": 2
+    }
+  ]
+}

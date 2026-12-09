@@ -1,0 +1,32 @@
+{
+  "gold": "君，君，君灵，at email dot com。",
+  "predicted": "drewin dwin dwinling @email com",
+  "unintelligible": false,
+  "wer": 0.75,
+  "werEdits": 6,
+  "werRefWords": 8,
+  "werNormalizedGold": "君 君 君灵 at email dot com",
+  "werNormalizedPredicted": "drewin dwin dwinling email com",
+  "significantWer": 1,
+  "majorErrorsCount": 3,
+  "totalWordsCount": 8,
+  "sigWerNormalizedGold": "君 君 君 灵 at email dot com",
+  "sigWerNormalizedPredicted": "drewin dwin dwinling email com",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: '君' to 'drewin' at position 0",
+      "reason": "'君' is a Chinese character, while 'drewin' is an unrelated English-sounding name; this is a major error and completely changes the meaning.",
+      "score": 1
+    },
+    {
+      "error": "Deletion: '灵' at position 3",
+      "reason": "'灵' is a Chinese character, while 'email' is an English word; this is a major error and completely changes the meaning.",
+      "score": 1
+    },
+    {
+      "error": "Deletion: 'dot' at position 6",
+      "reason": "'dot' is missing from the actual transcription, which is important for an email address and its omission makes the address incomplete.",
+      "score": 1
+    }
+  ]
+}

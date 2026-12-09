@@ -1,0 +1,37 @@
+{
+  "gold": "Más 5 2 5 5 1 2.",
+  "predicted": "más 52, 55, 12",
+  "unintelligible": false,
+  "wer": 0.8571428571428571,
+  "werEdits": 6,
+  "werRefWords": 7,
+  "werNormalizedGold": "más cinco dos cinco cinco uno dos",
+  "werNormalizedPredicted": "más cincuenta y dos cincuenta y cinco doce",
+  "significantWer": 1,
+  "majorErrorsCount": 4,
+  "totalWordsCount": 7,
+  "sigWerNormalizedGold": "más cinco dos cinco cinco uno dos",
+  "sigWerNormalizedPredicted": "más cincuenta y dos cincuenta y cinco doce",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: 'cinco' to 'y' at position 1",
+      "reason": "'Cinco' (5) and 'cincuenta' (50) are numerically very different, which significantly changes the meaning, especially in a sequence of numbers.",
+      "score": 1
+    },
+    {
+      "error": "Substitution: 'cinco' to 'y' at position 3",
+      "reason": "'Cinco' (5) and 'cincuenta' (50) are numerically very different, which significantly changes the meaning, especially in a sequence of numbers.",
+      "score": 1
+    },
+    {
+      "error": "Substitution: 'uno' to 'doce' at position 5",
+      "reason": "'Uno' (1) and 'cinco' (5) are different numbers, which significantly changes the meaning in a numeric sequence.",
+      "score": 1
+    },
+    {
+      "error": "Deletion: 'dos' at position 6",
+      "reason": "'Dos' (2) and 'doce' (12) are numerically very different, which significantly changes the meaning, especially in a sequence of numbers.",
+      "score": 1
+    }
+  ]
+}

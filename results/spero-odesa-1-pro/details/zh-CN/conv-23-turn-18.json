@@ -1,0 +1,27 @@
+{
+  "gold": "是妹玲 at email dot com。",
+  "predicted": "xumeiling@email.com",
+  "unintelligible": false,
+  "wer": 0.42857142857142855,
+  "werEdits": 3,
+  "werRefWords": 7,
+  "werNormalizedGold": "是妹玲 at email dot com",
+  "werNormalizedPredicted": "xumeiling at email dot com",
+  "significantWer": 1,
+  "majorErrorsCount": 2,
+  "totalWordsCount": 7,
+  "sigWerNormalizedGold": "是 妹 玲 at email dot com",
+  "sigWerNormalizedPredicted": "xumeiling at email dot com",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: '是' to 'xumeiling' at position 0",
+      "reason": "The expected transcription contains Chinese characters representing a name, while the actual transcription uses the pinyin (romanized) form 'xumeiling'. This is a significant change in script and representation, which could cause confusion or loss of information, especially if the context requires the original characters.",
+      "score": 1
+    },
+    {
+      "error": "Deletion: '妹' at position 1",
+      "reason": "The character '妹' is missing in the actual transcription. This omits part of the name, which is a significant error as it changes the identity being referenced.",
+      "score": 1
+    }
+  ]
+}

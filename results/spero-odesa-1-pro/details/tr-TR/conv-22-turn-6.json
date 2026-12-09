@@ -1,0 +1,27 @@
+{
+  "gold": "Yalnız email adresim yanlış oldu. Zeynep değil Zaynep olacak. Zaynep nokta Arslan at email nokta com.",
+  "predicted": "Yalnız email adresim yanlış oldu. Zeynep değil, Zainep olacak: zaynep.arslan@email.com",
+  "unintelligible": false,
+  "wer": 0.1875,
+  "werEdits": 3,
+  "werRefWords": 16,
+  "werNormalizedGold": "yalnız email adresim yanlış oldu zeynep değil zaynep olacak zaynep nokta arslan at email nokta com",
+  "werNormalizedPredicted": "yalnız email adresim yanlış oldu zainep olacak zaynep nokta arslan at email nokta com",
+  "significantWer": 1,
+  "majorErrorsCount": 1,
+  "totalWordsCount": 16,
+  "sigWerNormalizedGold": "yalnız email adresim yanlış oldu zeynep değil zaynep olacak zaynep nokta arslan at email nokta com",
+  "sigWerNormalizedPredicted": "yalnız email adresim yanlış oldu zainep olacak zaynep nokta arslan at email nokta com",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: 'zeynep' to 'zainep' at position 5",
+      "reason": "The name 'zeynep' is misspelled as 'zainep', which could cause confusion in an email address or proper noun context, but the intended name is still recognizable.",
+      "score": 2
+    },
+    {
+      "error": "Deletion: 'değil' at position 6",
+      "reason": "Omitting 'değil' ('not') changes the meaning of the sentence, as it removes the clarification that it should not be 'zeynep' but 'zaynep'. This significantly alters the intended message.",
+      "score": 1
+    }
+  ]
+}

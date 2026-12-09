@@ -1,0 +1,27 @@
+{
+  "gold": "Hayır. Evet. Zaynep nokta Arslan olacak.",
+  "predicted": "Hayır, eee at dynet.arslan olacak.",
+  "unintelligible": false,
+  "wer": 0.5,
+  "werEdits": 3,
+  "werRefWords": 6,
+  "werNormalizedGold": "hayır evet zaynep nokta arslan olacak",
+  "werNormalizedPredicted": "hayır at dynet arslan olacak",
+  "significantWer": 1,
+  "majorErrorsCount": 2,
+  "totalWordsCount": 6,
+  "sigWerNormalizedGold": "hayır evet zaynep nokta arslan olacak",
+  "sigWerNormalizedPredicted": "hayır at dynet arslan olacak",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: 'evet' to 'at' at position 1",
+      "reason": "'evet' means 'yes' in Turkish, while 'at' is an English preposition and unrelated in meaning, causing a significant change in the sentence's meaning.",
+      "score": 1
+    },
+    {
+      "error": "Deletion: 'nokta' at position 3",
+      "reason": "'nokta' means 'dot' and is likely part of a name or email address; omitting it can cause confusion or incorrect information, especially in contact details.",
+      "score": 1
+    }
+  ]
+}

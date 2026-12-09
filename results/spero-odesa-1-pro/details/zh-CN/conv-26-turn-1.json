@@ -1,0 +1,27 @@
+{
+  "gold": "我正在等待我的新卡，想知道它的状态。",
+  "predicted": "我正在当代我的信卡想知道它的状态。",
+  "unintelligible": false,
+  "wer": 0.1875,
+  "werEdits": 3,
+  "werRefWords": 16,
+  "werNormalizedGold": "我正在等待我的新卡 想知道它的状态",
+  "werNormalizedPredicted": "我正在当代我的信卡想知道它的状态",
+  "significantWer": 1,
+  "majorErrorsCount": 1,
+  "totalWordsCount": 16,
+  "sigWerNormalizedGold": "我 正 在 等 待 我 的 新 卡 想 知 道 它 的 状 态",
+  "sigWerNormalizedPredicted": "我 正 在 当 代 我 的 信 卡 想 知 道 它 的 状 态",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: '等' to '当' at position 3",
+      "reason": "'等' (wait) and '当' (act as/serve as) have very different meanings, and this substitution changes the meaning of the sentence, making it incoherent.",
+      "score": 1
+    },
+    {
+      "error": "Substitution: '新' to '信' at position 7",
+      "reason": "'新卡' (new card) vs '信卡' (credit card, short for '信用卡') changes the type of card being referred to, but the overall intent of checking the card status is still understandable.",
+      "score": 2
+    }
+  ]
+}

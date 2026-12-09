@@ -1,0 +1,27 @@
+{
+  "gold": "Hayır, istemiyorum. İyi günler dilerim.",
+  "predicted": "Hayır, istemiyorum, iğne dilirim.",
+  "unintelligible": false,
+  "wer": 0.6,
+  "werEdits": 3,
+  "werRefWords": 5,
+  "werNormalizedGold": "hayır istemiyorum iyi günler dilerim",
+  "werNormalizedPredicted": "hayır istemiyorum iğne dilirim",
+  "significantWer": 1,
+  "majorErrorsCount": 2,
+  "totalWordsCount": 5,
+  "sigWerNormalizedGold": "hayır istemiyorum iyi günler dilerim",
+  "sigWerNormalizedPredicted": "hayır istemiyorum iğne dilirim",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: 'iyi' to 'iğne' at position 2",
+      "reason": "'iyi' means 'good' and 'iğne' means 'needle' in Turkish; this substitution changes the meaning of the sentence significantly and makes it incoherent.",
+      "score": 1
+    },
+    {
+      "error": "Deletion: 'dilerim' at position 4",
+      "reason": "'günler' means 'days' and is part of the phrase 'iyi günler' ('good days' or 'good day'), which is a standard greeting. Its omission makes the phrase incomplete and changes the intended polite expression.",
+      "score": 1
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "gold": "No. Te falta el punto. María punto López arroba email punto com.",
+  "predicted": "no no no te falta te falta falta el punto iría iría punto loc @email com",
+  "unintelligible": false,
+  "wer": 0.8333333333333334,
+  "werEdits": 10,
+  "werRefWords": 12,
+  "werNormalizedGold": "no te falta el punto maría punto lópez arroba email punto com",
+  "werNormalizedPredicted": "no no no te falta te falta falta el punto iría iría punto loc email com",
+  "significantWer": 1,
+  "majorErrorsCount": 5,
+  "totalWordsCount": 12,
+  "sigWerNormalizedGold": "no te falta el punto maría punto lópez arroba email punto com",
+  "sigWerNormalizedPredicted": "no no no te falta te falta falta el punto iría iría punto loc email com",
+  "sigWerErrors": [
+    {
+      "error": "Insertion: 'no' at position 1",
+      "reason": "The repeated 'no' adds unnecessary negation and disrupts the flow, making the sentence confusing.",
+      "score": 1
+    },
+    {
+      "error": "Insertion: 'te' at position 3",
+      "reason": "Repeating 'te falta' introduces redundancy but does not change the overall meaning.",
+      "score": 2
+    },
+    {
+      "error": "Substitution: 'maría' to 'iría' at position 5",
+      "reason": "The word 'iría' is unrelated to the expected content and introduces confusion, derailing the meaning.",
+      "score": 1
+    },
+    {
+      "error": "Substitution: 'lópez' to 'loc' at position 7",
+      "reason": "'maría' is a proper noun (name), while 'iría' is a verb; this changes the intended email address and meaning.",
+      "score": 1
+    },
+    {
+      "error": "Deletion: 'arroba' at position 8",
+      "reason": "'lópez' is a surname, 'loc' is not a name and changes the email address, making it incorrect.",
+      "score": 1
+    },
+    {
+      "error": "Deletion: 'punto' at position 10",
+      "reason": "Omitting 'arroba' (@) from the email address makes the address invalid and changes the meaning.",
+      "score": 1
+    }
+  ]
+}

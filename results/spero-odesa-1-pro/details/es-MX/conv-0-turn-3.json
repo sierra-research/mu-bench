@@ -1,0 +1,27 @@
+{
+  "gold": "C de casa.",
+  "predicted": "Es de capa.",
+  "unintelligible": false,
+  "wer": 0.6666666666666666,
+  "werEdits": 2,
+  "werRefWords": 3,
+  "werNormalizedGold": "c de casa",
+  "werNormalizedPredicted": "es de capa",
+  "significantWer": 1,
+  "majorErrorsCount": 2,
+  "totalWordsCount": 3,
+  "sigWerNormalizedGold": "c de casa",
+  "sigWerNormalizedPredicted": "es de capa",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: 'c' to 'es' at position 0",
+      "reason": "'c' is a single letter, while 'es' is a word meaning 'is' in Spanish; this changes the meaning and fails to represent the intended letter-for-word format.",
+      "score": 1
+    },
+    {
+      "error": "Substitution: 'casa' to 'capa' at position 2",
+      "reason": "'Casa' means 'house' and 'capa' means 'cape' in Spanish; this changes the example word for the letter and could confuse the intended meaning.",
+      "score": 1
+    }
+  ]
+}

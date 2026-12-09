@@ -1,0 +1,37 @@
+{
+  "gold": "Tabii. Zaynep nokta Arslan at email nokta com.",
+  "predicted": "zaynab.arslan8@gmail.com",
+  "unintelligible": false,
+  "wer": 0.5,
+  "werEdits": 4,
+  "werRefWords": 8,
+  "werNormalizedGold": "tabii zaynep nokta arslan at email nokta com",
+  "werNormalizedPredicted": "zaynab nokta arslan sekiz at gmail nokta com",
+  "significantWer": 1,
+  "majorErrorsCount": 4,
+  "totalWordsCount": 8,
+  "sigWerNormalizedGold": "tabii zaynep nokta arslan at email nokta com",
+  "sigWerNormalizedPredicted": "zaynab nokta arslan sekiz at gmail nokta com",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: 'tabii' to 'zaynab' at position 0",
+      "reason": "'tabii' (which means 'of course' in Turkish) is replaced with 'zaynab' (a name), which changes the meaning and context of the sentence.",
+      "score": 1
+    },
+    {
+      "error": "Deletion: 'zaynep' at position 1",
+      "reason": "The name 'zaynep' is missing, which is significant as it is likely part of an email address or identifier.",
+      "score": 1
+    },
+    {
+      "error": "Insertion: 'sekiz' at position 4",
+      "reason": "The word 'sekiz' (meaning 'eight') is inserted, which adds unrelated information and disrupts the intended meaning.",
+      "score": 1
+    },
+    {
+      "error": "Substitution: 'email' to 'gmail' at position 5",
+      "reason": "Substituting 'email' with 'gmail' changes the email domain, which is a significant error for contact information.",
+      "score": 1
+    }
+  ]
+}

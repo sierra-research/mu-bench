@@ -1,0 +1,42 @@
+{
+  "gold": "Email daha vermedin, email vereyim ben sana. Ahmet nokta Arslan A R S L A N at email nokta com.",
+  "predicted": "Email daha vermedim. Tekrar email verim ben sonra. ahmet.aslan@email.com",
+  "unintelligible": false,
+  "wer": 0.55,
+  "werEdits": 11,
+  "werRefWords": 20,
+  "werNormalizedGold": "email daha vermedin email vereyim ben sana ahmet nokta arslan a r s l a n at email nokta com",
+  "werNormalizedPredicted": "email daha vermedim tekrar email verim ben sonra ahmet nokta aslan at email nokta com",
+  "significantWer": 1,
+  "majorErrorsCount": 2,
+  "totalWordsCount": 20,
+  "sigWerNormalizedGold": "email daha vermedin email vereyim ben sana ahmet nokta arslan a r s l a n at email nokta com",
+  "sigWerNormalizedPredicted": "email daha vermedim tekrar email verim ben sonra ahmet nokta aslan at email nokta com",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: 'vermedin' to 'tekrar' at position 2",
+      "reason": "'vermedim' (I did not give) is inserted, but it is a tense variation of 'vermedin' (you did not give) and does not significantly change the meaning in this context.",
+      "score": 2
+    },
+    {
+      "error": "Substitution: 'vereyim' to 'verim' at position 4",
+      "reason": "'vermedin' (you did not give) is replaced with 'tekrar' (again), which changes the meaning of the sentence and causes confusion.",
+      "score": 1
+    },
+    {
+      "error": "Substitution: 'sana' to 'sonra' at position 6",
+      "reason": "'vereyim' (let me give) and 'verim' (I give) are close in meaning, only a minor grammatical difference.",
+      "score": 2
+    },
+    {
+      "error": "Substitution: 'arslan' to 'aslan' at position 9",
+      "reason": "'sana' (to you) is replaced with 'sonra' (later), which changes the recipient to a time reference, significantly altering the meaning.",
+      "score": 1
+    },
+    {
+      "error": "Deletion: 'a' at position 10",
+      "reason": "'arslan' and 'aslan' are both Turkish words for 'lion', but 'arslan' is a common surname and 'aslan' is the generic word. In the context of an email address, this is a minor error as the intended name is still recognizable.",
+      "score": 2
+    }
+  ]
+}

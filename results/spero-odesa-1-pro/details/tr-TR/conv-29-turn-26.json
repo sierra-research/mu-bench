@@ -1,0 +1,27 @@
+{
+  "gold": "Tamam. At email nokta com.",
+  "predicted": "tamam @email com hı hı",
+  "unintelligible": false,
+  "wer": 0.4,
+  "werEdits": 2,
+  "werRefWords": 5,
+  "werNormalizedGold": "tamam at email nokta com",
+  "werNormalizedPredicted": "tamam email com",
+  "significantWer": 1,
+  "majorErrorsCount": 2,
+  "totalWordsCount": 5,
+  "sigWerNormalizedGold": "tamam at email nokta com",
+  "sigWerNormalizedPredicted": "tamam email com",
+  "sigWerErrors": [
+    {
+      "error": "Deletion: 'at' at position 1",
+      "reason": "Omitting 'at' removes the connector in the email address, making it unclear and potentially unusable as an email address.",
+      "score": 1
+    },
+    {
+      "error": "Deletion: 'nokta' at position 3",
+      "reason": "Omitting 'nokta' (which means 'dot' in Turkish) removes the dot in the email address, making the address incomplete and incorrect.",
+      "score": 1
+    }
+  ]
+}

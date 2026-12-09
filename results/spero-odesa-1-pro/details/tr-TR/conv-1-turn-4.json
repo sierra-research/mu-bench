@@ -1,0 +1,32 @@
+{
+  "gold": "Artı 90 123 0 90 45 67.",
+  "predicted": "+90 123 090 4567",
+  "unintelligible": false,
+  "wer": 0.36363636363636365,
+  "werEdits": 4,
+  "werRefWords": 11,
+  "werNormalizedGold": "artı doksan yüz yirmi üç sıfır doksan kırk beş altmış yedi",
+  "werNormalizedPredicted": "artı doksan bir yüz yirmi üç sıfır doksan dört bin beş yüz altmış yedi",
+  "significantWer": 1,
+  "majorErrorsCount": 3,
+  "totalWordsCount": 11,
+  "sigWerNormalizedGold": "artı doksan yüz yirmi üç sıfır doksan kırk beş altmış yedi",
+  "sigWerNormalizedPredicted": "artı doksan bir yüz yirmi üç sıfır doksan dört bin beş yüz altmış yedi",
+  "sigWerErrors": [
+    {
+      "error": "Insertion: 'bir' at position 2",
+      "reason": "'bir' (one) changes the number sequence, resulting in a different value. This significantly alters the meaning.",
+      "score": 1
+    },
+    {
+      "error": "Substitution: 'kırk' to 'bin' at position 7",
+      "reason": "Adding 'dört' (four) changes the number sequence, resulting in a different value. This is a significant error.",
+      "score": 1
+    },
+    {
+      "error": "Insertion: 'yüz' at position 9",
+      "reason": "Substituting 'kırk' (forty) with 'bin' (thousand) drastically changes the number, which is a significant error.",
+      "score": 1
+    }
+  ]
+}

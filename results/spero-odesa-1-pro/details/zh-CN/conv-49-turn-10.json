@@ -1,0 +1,32 @@
+{
+  "gold": "我知道，我现在说是我的邮箱地址，是美玲 at email dot com。",
+  "predicted": "哦不知道，我现在说是我的邮箱地址是meiling@email.com。",
+  "unintelligible": false,
+  "wer": 0.14285714285714285,
+  "werEdits": 3,
+  "werRefWords": 21,
+  "werNormalizedGold": "我知道 我现在说是我的邮箱地址 是美玲 at email dot com",
+  "werNormalizedPredicted": "不知道 我现在说是我的邮箱地址是 meiling at email dot com",
+  "significantWer": 1,
+  "majorErrorsCount": 1,
+  "totalWordsCount": 21,
+  "sigWerNormalizedGold": "我 知 道 我 现 在 说 是 我 的 邮 箱 地 址 是 美 玲 at email dot com",
+  "sigWerNormalizedPredicted": "不 知 道 我 现 在 说 是 我 的 邮 箱 地 址 是 meiling at email dot com",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: '我' to '不' at position 0",
+      "reason": "Changing '我' (I) to '不' (not) reverses the meaning of the sentence from 'I know' to 'do not know', which is a significant change.",
+      "score": 1
+    },
+    {
+      "error": "Substitution: '美' to 'meiling' at position 15",
+      "reason": "'美' is part of the Chinese name '美玲', while 'meiling' is the pinyin for the full name. Using pinyin instead of the Chinese characters is a minor error as the meaning is preserved.",
+      "score": 2
+    },
+    {
+      "error": "Deletion: '玲' at position 16",
+      "reason": "Omitting '玲' from the name '美玲' is a minor error since the pinyin 'meiling' in the actual transcript still conveys the full name.",
+      "score": 2
+    }
+  ]
+}
