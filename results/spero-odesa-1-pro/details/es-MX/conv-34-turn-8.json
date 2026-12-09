@@ -1,0 +1,37 @@
+{
+  "gold": "5 2 5 5 1 2 3 4 5 6 7 8.",
+  "predicted": "52, 55, 1234, 5678.",
+  "unintelligible": false,
+  "wer": 1.0,
+  "werEdits": 12,
+  "werRefWords": 12,
+  "werNormalizedGold": "cinco dos cinco cinco uno dos tres cuatro cinco seis siete ocho",
+  "werNormalizedPredicted": "cincuenta y dos cincuenta y cinco mil doscientos treinta y cuatro cinco mil seiscientos setenta y ocho",
+  "significantWer": 1,
+  "majorErrorsCount": 4,
+  "totalWordsCount": 12,
+  "sigWerNormalizedGold": "cinco dos cinco cinco uno dos tres cuatro cinco seis siete ocho",
+  "sigWerNormalizedPredicted": "cincuenta y dos cincuenta y cinco mil doscientos treinta y cuatro cinco mil seiscientos setenta y ocho",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: 'cinco' to 'y' at position 0",
+      "reason": "'cincuenta' (fifty) is inserted where 'cinco' (five) is expected, changing the number entirely and derailing the intended sequence.",
+      "score": 1
+    },
+    {
+      "error": "Insertion: 'cincuenta' at position 2",
+      "reason": "'cinco' (five) is replaced by 'y' (and), which is not a number and disrupts the numeric sequence.",
+      "score": 1
+    },
+    {
+      "error": "Substitution: 'cinco' to 'mil' at position 3",
+      "reason": "Another 'cincuenta' (fifty) is inserted, further distorting the intended sequence of single-digit numbers.",
+      "score": 1
+    },
+    {
+      "error": "Substitution: 'seis' to 'setenta' at position 9",
+      "reason": "'cinco' (five) is replaced by 'mil' (thousand), which is a major change in meaning and disrupts the sequence.",
+      "score": 1
+    }
+  ]
+}

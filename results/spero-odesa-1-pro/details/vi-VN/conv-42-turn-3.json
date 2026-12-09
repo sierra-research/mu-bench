@@ -1,0 +1,32 @@
+{
+  "gold": "Vui lòng đọc lại. Sao mã tùm lum vậy?",
+  "predicted": "呃 go lang dpi呃 sao mã từ lâm vậy",
+  "unintelligible": false,
+  "wer": 0.6666666666666666,
+  "werEdits": 6,
+  "werRefWords": 9,
+  "werNormalizedGold": "vui lòng đọc lại sao mã tùm lum vậy",
+  "werNormalizedPredicted": "go lang dpi sao mã từ lâm vậy",
+  "significantWer": 1,
+  "majorErrorsCount": 3,
+  "totalWordsCount": 9,
+  "sigWerNormalizedGold": "vui lòng đọc lại sao mã tùm lum vậy",
+  "sigWerNormalizedPredicted": "go lang dpi sao mã từ lâm vậy",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: 'vui' to 'go' at position 0",
+      "reason": "'vui' (Vietnamese for 'please') is replaced by 'go' (English), which is a different language and changes the meaning of the sentence.",
+      "score": 1
+    },
+    {
+      "error": "Deletion: 'lại' at position 3",
+      "reason": "'lại' (Vietnamese for 'again') is missing, which removes the request to repeat the action, affecting the meaning.",
+      "score": 1
+    },
+    {
+      "error": "Substitution: 'tùm' to 'từ' at position 6",
+      "reason": "'tùm lum' is a Vietnamese phrase meaning 'all over the place' or 'messy', while 'từ lâm' is not equivalent and changes the meaning.",
+      "score": 1
+    }
+  ]
+}

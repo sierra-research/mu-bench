@@ -1,0 +1,27 @@
+{
+  "gold": "Chưa. Đầy đủ phải là 1 2 3 đường Lê Lợi, Hồ Chí Minh city, zip code là 700000, Việt Nam.",
+  "predicted": "Chưa đầy đủ đó là 1 2 3 đường Lê Lợi, Hồ Chí Minh City, state cost là 700.000 Việt Nam.",
+  "unintelligible": false,
+  "wer": 0.13043478260869565,
+  "werEdits": 3,
+  "werRefWords": 23,
+  "werNormalizedGold": "chưa đầy đủ phải là một hai ba đường lê lợi hồ chí minh city zip code là bảy trăm nghìn việt nam",
+  "werNormalizedPredicted": "chưa đầy đủ đó là một hai ba đường lê lợi hồ chí minh city state cost là bảy trăm nghìn việt nam",
+  "significantWer": 1,
+  "majorErrorsCount": 1,
+  "totalWordsCount": 23,
+  "sigWerNormalizedGold": "chưa đầy đủ phải là một hai ba đường lê lợi hồ chí minh city zip code là bảy trăm nghìn việt nam",
+  "sigWerNormalizedPredicted": "chưa đầy đủ đó là một hai ba đường lê lợi hồ chí minh city state cost là bảy trăm nghìn việt nam",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: 'phải' to 'đó' at position 3",
+      "reason": "'phải' means 'must' or 'should', while 'đó' means 'that'; this changes the structure and intent of the sentence, but the overall meaning is still somewhat understandable.",
+      "score": 2
+    },
+    {
+      "error": "Substitution: 'zip' to 'state' at position 15",
+      "reason": "Replacing 'zip code' with 'state cost' changes the meaning significantly, as these refer to completely different concepts (location code vs. cost of a state).",
+      "score": 1
+    }
+  ]
+}

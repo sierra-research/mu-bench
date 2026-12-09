@@ -1,0 +1,27 @@
+{
+  "gold": "Tôi muốn xem lại cái sao kê gần đây nhất của mình.",
+  "predicted": "呃，我想看我最近的银行对账单。",
+  "unintelligible": false,
+  "wer": 0.75,
+  "werEdits": 9,
+  "werRefWords": 12,
+  "werNormalizedGold": "tôi muốn xem lại cái sao kê gần đây nhất của mình",
+  "werNormalizedPredicted": "tôi muốn xem tôi gần đây ngân hàng đối chiếu đơn",
+  "significantWer": 1,
+  "majorErrorsCount": 1,
+  "totalWordsCount": 12,
+  "sigWerNormalizedGold": "tôi muốn xem lại cái sao kê gần đây nhất của mình",
+  "sigWerNormalizedPredicted": "tôi muốn xem tôi gần đây ngân hàng đối chiếu đơn",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: 'lại' to 'tôi' at position 3",
+      "reason": "'lại' means 'again' or 'review', while 'tôi' means 'I'. This substitution changes the meaning and makes the sentence incoherent in context, derailing the intended request to review a statement.",
+      "score": 1
+    },
+    {
+      "error": "Deletion: 'mình' at position 11",
+      "reason": "'mình' means 'my/mine', indicating possession. Its omission removes the reference to the user's own statement, which is important for clarity but does not completely derail the meaning.",
+      "score": 2
+    }
+  ]
+}

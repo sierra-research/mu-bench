@@ -1,0 +1,27 @@
+{
+  "gold": "E-posta adresinde nokta eksik yine. Ahmet nokta Arslan olacak.",
+  "predicted": "E-posta adresinde nokta eksik yine: ahmetarslan olacak.",
+  "unintelligible": false,
+  "wer": 0.3,
+  "werEdits": 3,
+  "werRefWords": 10,
+  "werNormalizedGold": "e posta adresinde nokta eksik yine ahmet nokta arslan olacak",
+  "werNormalizedPredicted": "e posta adresinde nokta eksik yine ahmetarslan olacak",
+  "significantWer": 1,
+  "majorErrorsCount": 2,
+  "totalWordsCount": 10,
+  "sigWerNormalizedGold": "e posta adresinde nokta eksik yine ahmet nokta arslan olacak",
+  "sigWerNormalizedPredicted": "e posta adresinde nokta eksik yine ahmetarslan olacak",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: 'ahmet' to 'ahmetarslan' at position 6",
+      "reason": "The actual transcript merges 'ahmet' and 'arslan' into one word, omitting the separating 'nokta' (dot). This is significant in the context of an email address, as the dot is crucial for correctness.",
+      "score": 1
+    },
+    {
+      "error": "Deletion: 'nokta' at position 7",
+      "reason": "The word 'nokta' (dot) is missing, which is essential for the correct format of the email address. Its absence changes the meaning and correctness of the address.",
+      "score": 1
+    }
+  ]
+}

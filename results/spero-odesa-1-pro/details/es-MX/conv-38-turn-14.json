@@ -1,0 +1,32 @@
+{
+  "gold": "Sí. Es muy fácil. Es 5 5 1 2 3 4 5 6 7 8.",
+  "predicted": "Sí, es muy fácil. Es 55, 1234, 5678.",
+  "unintelligible": false,
+  "wer": 0.6666666666666666,
+  "werEdits": 10,
+  "werRefWords": 15,
+  "werNormalizedGold": "sí es muy fácil es cinco cinco uno dos tres cuatro cinco seis siete ocho",
+  "werNormalizedPredicted": "sí es muy fácil es cincuenta y cinco mil doscientos treinta y cuatro cinco mil seiscientos setenta y ocho",
+  "significantWer": 1,
+  "majorErrorsCount": 1,
+  "totalWordsCount": 15,
+  "sigWerNormalizedGold": "sí es muy fácil es cinco cinco uno dos tres cuatro cinco seis siete ocho",
+  "sigWerNormalizedPredicted": "sí es muy fácil es cincuenta y cinco mil doscientos treinta y cuatro cinco mil seiscientos setenta y ocho",
+  "sigWerErrors": [
+    {
+      "error": "Insertion: 'cincuenta' at position 5",
+      "reason": "The actual transcription replaces a sequence of single digits with large numbers, completely changing the meaning (e.g., a phone number or code becomes a set of unrelated large numbers). This is a significant error.",
+      "score": 1
+    },
+    {
+      "error": "Substitution: 'cinco' to 'mil' at position 6",
+      "reason": "infra_error",
+      "score": 2
+    },
+    {
+      "error": "Substitution: 'seis' to 'setenta' at position 12",
+      "reason": "infra_error",
+      "score": 2
+    }
+  ]
+}

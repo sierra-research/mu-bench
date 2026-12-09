@@ -1,0 +1,32 @@
+{
+  "gold": "我的邮件地址是郡凛 at email dot com。",
+  "predicted": "我的邮箱地址是: greenling@email.com",
+  "unintelligible": false,
+  "wer": 0.23076923076923078,
+  "werEdits": 3,
+  "werRefWords": 13,
+  "werNormalizedGold": "我的邮件地址是郡凛 at email dot com",
+  "werNormalizedPredicted": "我的邮箱地址是 greenling at email dot com",
+  "significantWer": 1,
+  "majorErrorsCount": 2,
+  "totalWordsCount": 13,
+  "sigWerNormalizedGold": "我 的 邮 件 地 址 是 郡 凛 at email dot com",
+  "sigWerNormalizedPredicted": "我 的 邮 箱 地 址 是 greenling at email dot com",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: '件' to '箱' at position 3",
+      "reason": "'邮件' (email) and '邮箱' (mailbox) are related but not the same; '邮箱地址' is commonly used for email address, so this is a minor error that does not change the overall meaning.",
+      "score": 2
+    },
+    {
+      "error": "Substitution: '郡' to 'greenling' at position 7",
+      "reason": "'郡' is a Chinese character, while 'greenling' is an English word; this is a significant error as the intended name or identifier is completely changed.",
+      "score": 1
+    },
+    {
+      "error": "Deletion: '凛' at position 8",
+      "reason": "Omitting '凛' from the name or identifier significantly alters the intended email address, making it incorrect.",
+      "score": 1
+    }
+  ]
+}

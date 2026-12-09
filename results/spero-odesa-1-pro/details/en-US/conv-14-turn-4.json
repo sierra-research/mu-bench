@@ -1,0 +1,32 @@
+{
+  "gold": "Hello? Can you give what is 7 6 2?",
+  "predicted": "Can You can you give me what is this 7762?",
+  "unintelligible": false,
+  "wer": 0.5555555555555556,
+  "werEdits": 5,
+  "werRefWords": 9,
+  "werNormalizedGold": "hello can you give what is seven six two",
+  "werNormalizedPredicted": "can you can you give me what is this seven seven six two",
+  "significantWer": 0,
+  "majorErrorsCount": 0,
+  "totalWordsCount": 9,
+  "sigWerNormalizedGold": "hello can you give what is seven six two",
+  "sigWerNormalizedPredicted": "can you can you give me what is this seven seven six two",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: 'hello' to 'you' at position 0",
+      "reason": "Repeating 'can you' does not change the meaning, just adds redundancy.",
+      "score": 2
+    },
+    {
+      "error": "Insertion: 'me' at position 4",
+      "reason": "'hello' is a greeting and its omission or substitution with 'you' removes the greeting but does not derail the main intent of the sentence.",
+      "score": 2
+    },
+    {
+      "error": "Insertion: 'this' at position 6",
+      "reason": "Adding 'me' in 'give me' is a minor grammatical difference and does not change the meaning.",
+      "score": 3
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "gold": "Tôi muốn xem thẻ hiện tại chừng nào mới có cái thẻ?",
+  "predicted": "Tôi muốn xem là thẻ hiện tại khi chừng nào thì mới có thể đẩy nhé.",
+  "unintelligible": false,
+  "wer": 0.5,
+  "werEdits": 6,
+  "werRefWords": 12,
+  "werNormalizedGold": "tôi muốn xem thẻ hiện tại chừng nào mới có cái thẻ",
+  "werNormalizedPredicted": "tôi muốn xem là thẻ hiện tại khi chừng nào thì mới có thể đẩy nhé",
+  "significantWer": 0,
+  "majorErrorsCount": 0,
+  "totalWordsCount": 12,
+  "sigWerNormalizedGold": "tôi muốn xem thẻ hiện tại chừng nào mới có cái thẻ",
+  "sigWerNormalizedPredicted": "tôi muốn xem là thẻ hiện tại khi chừng nào thì mới có thể đẩy nhé",
+  "sigWerErrors": [
+    {
+      "error": "Insertion: 'là' at position 3",
+      "reason": "'là' is an extra word that does not change the overall meaning of the sentence; it acts as a filler and does not derail the intent.",
+      "score": 2
+    },
+    {
+      "error": "Insertion: 'khi' at position 6",
+      "reason": "'khi' (when) is an extra word that does not significantly alter the meaning, as the sentence is still asking about the timing.",
+      "score": 2
+    },
+    {
+      "error": "Insertion: 'thì' at position 8",
+      "reason": "'thì' is a discourse marker in Vietnamese and does not change the meaning of the sentence.",
+      "score": 3
+    },
+    {
+      "error": "Substitution: 'cái' to 'đẩy' at position 10",
+      "reason": "The word 'thể' (can) changes the structure but not the intent of the question, which is still about when the card will be available.",
+      "score": 2
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "gold": "No, está mal el correo de vuelta. Está mal. El correo está mal. Es María punto López arroba E.",
+  "predicted": "No es correcto. Está mal. El correo está mal. Es maria.lopez@ e",
+  "unintelligible": false,
+  "wer": 0.5789473684210527,
+  "werEdits": 11,
+  "werRefWords": 19,
+  "werNormalizedGold": "no está mal el correo de vuelta está mal el correo está mal es maría punto lópez arroba e",
+  "werNormalizedPredicted": "no es correcto esta mal el correo esta mal es maria lopez arroba e",
+  "significantWer": 1,
+  "majorErrorsCount": 2,
+  "totalWordsCount": 19,
+  "sigWerNormalizedGold": "no está mal el correo de vuelta está mal el correo está mal es maría punto lópez arroba e",
+  "sigWerNormalizedPredicted": "no es correcto esta mal el correo esta mal es maria lopez arroba e",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: 'está' to 'es' at position 1",
+      "reason": "'está' (is) and 'es' (is) are both forms of 'to be' in Spanish, but 'está' is used for states/conditions and 'es' for identity. Here, the meaning is only slightly changed and the sentence remains understandable.",
+      "score": 2
+    },
+    {
+      "error": "Deletion: 'correo' at position 4",
+      "reason": "The phrase 'de vuelta' (of return/back) is omitted, which removes the reference to the 'return email'. This changes the meaning significantly, as it is no longer clear which email is being referred to.",
+      "score": 1
+    },
+    {
+      "error": "Substitution: 'está' to 'esta' at position 11",
+      "reason": "Missing accent on 'está' (is) vs 'esta' (this). In context, the meaning is clear and this is a minor orthographic error.",
+      "score": 3
+    },
+    {
+      "error": "Substitution: 'maría' to 'maria' at position 14",
+      "reason": "Missing accent on the proper noun 'María'. This is a minor orthographic error and does not affect understanding.",
+      "score": 2
+    },
+    {
+      "error": "Deletion: 'lópez' at position 16",
+      "reason": "The surname 'López' is omitted from the email address, which makes the email address incomplete and incorrect. This is a significant error.",
+      "score": 1
+    }
+  ]
+}

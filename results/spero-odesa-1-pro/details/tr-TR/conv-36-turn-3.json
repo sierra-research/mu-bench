@@ -1,0 +1,27 @@
+{
+  "gold": "Ceyhan, Niğde 3 4 2. Doğru mudur?",
+  "predicted": "Ceyhan'lı'da 3-4-2 doğru mudur?",
+  "unintelligible": false,
+  "wer": 0.2857142857142857,
+  "werEdits": 2,
+  "werRefWords": 7,
+  "werNormalizedGold": "ceyhan niğde üç dört iki doğru mudur",
+  "werNormalizedPredicted": "ceyhanlıda üç dört iki doğru mudur",
+  "significantWer": 1,
+  "majorErrorsCount": 2,
+  "totalWordsCount": 7,
+  "sigWerNormalizedGold": "ceyhan niğde üç dört iki doğru mudur",
+  "sigWerNormalizedPredicted": "ceyhanlıda üç dört iki doğru mudur",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: 'ceyhan' to 'ceyhanlıda' at position 0",
+      "reason": "'ceyhan' is a place name, while 'ceyhanlıda' is a different word (possibly meaning 'in Ceyhanlı'), which changes the location being referenced. This alters the meaning of the sentence significantly.",
+      "score": 1
+    },
+    {
+      "error": "Deletion: 'niğde' at position 1",
+      "reason": "'niğde' is a place name that is omitted in the actual transcription, removing important information from the sentence and significantly changing its meaning.",
+      "score": 1
+    }
+  ]
+}

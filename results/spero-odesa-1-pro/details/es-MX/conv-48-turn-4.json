@@ -1,0 +1,37 @@
+{
+  "gold": "No. Mi correo electrónico es Juan López, Juan punto López. Deja y te lo digo de nuevo.",
+  "predicted": "No, mi correo electrónico es juanlopez juan punto lopez déjate lo digo de nuevo",
+  "unintelligible": false,
+  "wer": 0.35294117647058826,
+  "werEdits": 6,
+  "werRefWords": 17,
+  "werNormalizedGold": "no mi correo electrónico es juan lópez juan punto lópez deja y te lo digo de nuevo",
+  "werNormalizedPredicted": "no mi correo electrónico es juanlopez juan punto lopez déjate lo digo de nuevo",
+  "significantWer": 1,
+  "majorErrorsCount": 2,
+  "totalWordsCount": 17,
+  "sigWerNormalizedGold": "no mi correo electrónico es juan lópez juan punto lópez deja y te lo digo de nuevo",
+  "sigWerNormalizedPredicted": "no mi correo electrónico es juanlopez juan punto lopez déjate lo digo de nuevo",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: 'juan' to 'juanlopez' at position 5",
+      "reason": "'juanlopez' combines two separate words ('juan' and 'lópez') into one, which could confuse the intended meaning of the email address and make it unclear where the separation is. This is significant for email addresses.",
+      "score": 1
+    },
+    {
+      "error": "Deletion: 'lópez' at position 6",
+      "reason": "Omitting 'lópez' from the sequence further distorts the email address, making it incorrect and potentially unusable.",
+      "score": 1
+    },
+    {
+      "error": "Substitution: 'lópez' to 'lopez' at position 9",
+      "reason": "Accent is missing, but in email addresses accents are typically omitted, so this does not affect the meaning.",
+      "score": 3
+    },
+    {
+      "error": "Deletion: 'y' at position 11",
+      "reason": "Omitting 'y' ('and') slightly changes the flow but does not affect the overall meaning of the sentence.",
+      "score": 2
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "gold": "我明白了我明白了，继续吧继续。",
+  "predicted": "嗯嗯嗯我没明白了我没明白了继续吧继续",
+  "unintelligible": false,
+  "wer": 0.15384615384615385,
+  "werEdits": 2,
+  "werRefWords": 13,
+  "werNormalizedGold": "我明白了我明白了继续吧继续",
+  "werNormalizedPredicted": "我没明白了我没明白了继续吧继续",
+  "significantWer": 1,
+  "majorErrorsCount": 2,
+  "totalWordsCount": 13,
+  "sigWerNormalizedGold": "我 明 白 了 我 明 白 了 继 续 吧 继 续",
+  "sigWerNormalizedPredicted": "我 没 明 白 了 我 没 明 白 了 继 续 吧 继 续",
+  "sigWerErrors": [
+    {
+      "error": "Insertion: '没' at position 1",
+      "reason": "The insertion of '没' (which means 'not') changes the meaning from 'I understand' to 'I do not understand', which is the opposite meaning and significantly alters the intent of the sentence.",
+      "score": 1
+    },
+    {
+      "error": "Insertion: '没' at position 5",
+      "reason": "The second insertion of '没' again changes 'I understand' to 'I do not understand', reversing the meaning and significantly affecting the overall message.",
+      "score": 1
+    }
+  ]
+}

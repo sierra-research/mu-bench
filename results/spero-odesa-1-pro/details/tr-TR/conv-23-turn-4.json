@@ -1,0 +1,47 @@
+{
+  "gold": "Ben Bol Bol Ye firması ile çalışıyorum. Adresim olan Atatürk Caddesi No 45'e 6, Kazım Karabekir Mahallesi, Üsküdar, İstanbul 34 660 posta kodlu adresime gerekli sözleşme evraklarının teslimini rica edecektim. Çünkü başvurumun üzerine bayağı bir zaman geçti. Ama yani maalesef henüz gelmedi evraklarım.",
+  "predicted": "Ben Bolbolya firmasıyla çalışıyorum. Eee adresim olan Atatürk Caddesi No: 45 şey 6, eee Kazım Karabekir Mahallesi, Üsküdar, İstanbul 34660 posta kodlu adresime eee gerekli sözleşme evraklarının teslimini rica edecektim. Çünkü başvurumun üzerinden bayağı bir zaman geçti ama yani maalesef henüz gelmedi evraklarım.",
+  "unintelligible": false,
+  "wer": 0.2391304347826087,
+  "werEdits": 11,
+  "werRefWords": 46,
+  "werNormalizedGold": "ben bol bol ye firması ile çalışıyorum adresim olan atatürk caddesi no kırk beşe altı kazım karabekir mahallesi üsküdar istanbul otuz dört altı yüz altmış posta kodlu adresime gerekli sözleşme evraklarının teslimini rica edecektim çünkü başvurumun üzerine bayağı bir zaman geçti ama maalesef henüz gelmedi evraklarım",
+  "werNormalizedPredicted": "ben bolbolya firmasıyla çalışıyorum adresim olan atatürk caddesi no kırk beş altı kazım karabekir mahallesi üsküdar istanbul üç yüz kırk altı altmış posta kodlu adresime gerekli sözleşme evraklarının teslimini rica edecektim çünkü başvurumun üzerinden bayağı bir zaman geçti ama maalesef henüz gelmedi evraklarım",
+  "significantWer": 1,
+  "majorErrorsCount": 5,
+  "totalWordsCount": 46,
+  "sigWerNormalizedGold": "ben bol bol ye firması ile çalışıyorum adresim olan atatürk caddesi no kırk beşe altı kazım karabekir mahallesi üsküdar istanbul otuz dört altı yüz altmış posta kodlu adresime gerekli sözleşme evraklarının teslimini rica edecektim çünkü başvurumun üzerine bayağı bir zaman geçti ama maalesef henüz gelmedi evraklarım",
+  "sigWerNormalizedPredicted": "ben bolbolya firmasıyla çalışıyorum adresim olan atatürk caddesi no kırk beş altı kazım karabekir mahallesi üsküdar istanbul üç yüz kırk altı altmış posta kodlu adresime gerekli sözleşme evraklarının teslimini rica edecektim çünkü başvurumun üzerinden bayağı bir zaman geçti ama maalesef henüz gelmedi evraklarım",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: 'bol' to 'bolbolya' at position 1",
+      "reason": "'bolbolya' is a different company name than 'bol bol ye', which could cause confusion about the referenced company.",
+      "score": 1
+    },
+    {
+      "error": "Deletion: 'ye' at position 3",
+      "reason": "Omitting 'ye' changes the company name from 'bol bol ye' to something else, which is a significant error for identification.",
+      "score": 1
+    },
+    {
+      "error": "Substitution: 'beşe' to 'beş' at position 13",
+      "reason": "'beşe' (to five) vs 'beş' (five) is a minor grammatical difference, does not change the address meaning.",
+      "score": 2
+    },
+    {
+      "error": "Substitution: 'otuz' to 'yüz' at position 20",
+      "reason": "Inserting 'üç' (three) changes the address number significantly, which could result in a wrong delivery.",
+      "score": 1
+    },
+    {
+      "error": "Deletion: 'yüz' at position 23",
+      "reason": "Changing 'otuz' (thirty) to 'yüz' (hundred) alters the address number, which is a significant error.",
+      "score": 1
+    },
+    {
+      "error": "Substitution: 'üzerine' to 'üzerinden' at position 36",
+      "reason": "Omitting 'yüz' (hundred) from the address changes the postal code or address number, which is significant.",
+      "score": 1
+    }
+  ]
+}

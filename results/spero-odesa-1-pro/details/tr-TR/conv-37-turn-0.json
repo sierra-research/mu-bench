@@ -1,0 +1,37 @@
+{
+  "gold": "Anna Hanım merhabalar. Ben son internet faturamın miktarını öğrenmek istiyorum. Acaba ödendi mi, ödenmedi mi, o konuda bilgi verebilir misiniz acaba?",
+  "predicted": "Eee, annanın merhabalar. Ben son internet faturamın miktarını öğrenmek istiyorum. Acaba ödendi mi, ödenmedi mi? Onu da bir o konuda da bilgi verebilir misiniz acaba?",
+  "unintelligible": false,
+  "wer": 0.2857142857142857,
+  "werEdits": 6,
+  "werRefWords": 21,
+  "werNormalizedGold": "anna hanım merhabalar ben son internet faturamın miktarını öğrenmek istiyorum acaba ödendi mi ödenmedi mi o konuda bilgi verebilir misiniz acaba",
+  "werNormalizedPredicted": "annanın merhabalar ben son internet faturamın miktarını öğrenmek istiyorum acaba ödendi mi ödenmedi mi onu da bir o konuda da bilgi verebilir misiniz acaba",
+  "significantWer": 1,
+  "majorErrorsCount": 1,
+  "totalWordsCount": 21,
+  "sigWerNormalizedGold": "anna hanım merhabalar ben son internet faturamın miktarını öğrenmek istiyorum acaba ödendi mi ödenmedi mi o konuda bilgi verebilir misiniz acaba",
+  "sigWerNormalizedPredicted": "annanın merhabalar ben son internet faturamın miktarını öğrenmek istiyorum acaba ödendi mi ödenmedi mi onu da bir o konuda da bilgi verebilir misiniz acaba",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: 'anna' to 'annanın' at position 0",
+      "reason": "'annanın' is the possessive form of 'anna' in Turkish, which changes the meaning from addressing Anna to referring to something belonging to Anna. This alters the meaning of the sentence.",
+      "score": 1
+    },
+    {
+      "error": "Deletion: 'hanım' at position 1",
+      "reason": "'hanım' is a polite form of address (like 'Ms.' or 'Madam') in Turkish. Omitting it reduces the politeness but does not significantly change the core meaning of the sentence.",
+      "score": 2
+    },
+    {
+      "error": "Insertion: 'onu' at position 15",
+      "reason": "Inserting 'onu' ('it' in English) adds a redundant pronoun but does not change the overall meaning of the sentence.",
+      "score": 2
+    },
+    {
+      "error": "Insertion: 'da' at position 17",
+      "reason": "Inserting 'da' ('also' or 'too') is a minor addition that does not change the main intent or meaning of the sentence.",
+      "score": 2
+    }
+  ]
+}

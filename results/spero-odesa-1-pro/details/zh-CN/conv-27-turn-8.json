@@ -1,0 +1,27 @@
+{
+  "gold": "林美 at email 点 com。",
+  "predicted": "linmate@emailcom",
+  "unintelligible": false,
+  "wer": 0.3333333333333333,
+  "werEdits": 2,
+  "werRefWords": 6,
+  "werNormalizedGold": "林美 at email 点 com",
+  "werNormalizedPredicted": "linmate at email 点 com",
+  "significantWer": 1,
+  "majorErrorsCount": 2,
+  "totalWordsCount": 6,
+  "sigWerNormalizedGold": "林 美 at email 点 com",
+  "sigWerNormalizedPredicted": "linmate at email 点 com",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: '林' to 'linmate' at position 0",
+      "reason": "'林' is a Chinese character and 'linmate' is an incorrect romanization or a completely different word, which makes the name unrecognizable and changes the intended meaning significantly.",
+      "score": 1
+    },
+    {
+      "error": "Deletion: '美' at position 1",
+      "reason": "The character '美' is missing, which is part of the name. Omitting a character from a name in Chinese makes it a different name, which is a significant error.",
+      "score": 1
+    }
+  ]
+}

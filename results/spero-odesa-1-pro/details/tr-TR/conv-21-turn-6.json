@@ -1,0 +1,27 @@
+{
+  "gold": "Yalnız Ahmet ve Arslan arasında nokta var. Ahmet nokta Arslan.",
+  "predicted": "Yalnız Ahmet ile Arslan arasında nokta var: Ahmet. Arslan.",
+  "unintelligible": false,
+  "wer": 0.2,
+  "werEdits": 2,
+  "werRefWords": 10,
+  "werNormalizedGold": "yalnız ahmet ve arslan arasında nokta var ahmet nokta arslan",
+  "werNormalizedPredicted": "yalnız ahmet ile arslan arasında nokta var ahmet arslan",
+  "significantWer": 1,
+  "majorErrorsCount": 1,
+  "totalWordsCount": 10,
+  "sigWerNormalizedGold": "yalnız ahmet ve arslan arasında nokta var ahmet nokta arslan",
+  "sigWerNormalizedPredicted": "yalnız ahmet ile arslan arasında nokta var ahmet arslan",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: 've' to 'ile' at position 2",
+      "reason": "'ve' (and) and 'ile' (with) are both conjunctions, and in this context, they do not significantly change the meaning of the sentence.",
+      "score": 3
+    },
+    {
+      "error": "Deletion: 'nokta' at position 8",
+      "reason": "Omitting 'nokta' (dot/period) changes the meaning, as the sentence is about the presence of a dot between names. This is a significant omission.",
+      "score": 1
+    }
+  ]
+}

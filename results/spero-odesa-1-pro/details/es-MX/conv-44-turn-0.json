@@ -1,0 +1,27 @@
+{
+  "gold": "Hola quiero saber si este cómo.",
+  "predicted": "em no la quiero saber si este como em",
+  "unintelligible": false,
+  "wer": 0.6,
+  "werEdits": 3,
+  "werRefWords": 5,
+  "werNormalizedGold": "hola quiero saber si cómo",
+  "werNormalizedPredicted": "no la quiero saber si como",
+  "significantWer": 1,
+  "majorErrorsCount": 2,
+  "totalWordsCount": 5,
+  "sigWerNormalizedGold": "hola quiero saber si cómo",
+  "sigWerNormalizedPredicted": "no la quiero saber si como",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: 'hola' to 'la' at position 0",
+      "reason": "The insertion of 'no' introduces negation, which significantly changes the meaning of the sentence.",
+      "score": 1
+    },
+    {
+      "error": "Substitution: 'cómo' to 'como' at position 4",
+      "reason": "Replacing 'hola' (hello/greeting) with 'la' (the) removes the greeting and makes the sentence less coherent, significantly altering the intent.",
+      "score": 1
+    }
+  ]
+}

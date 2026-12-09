@@ -1,0 +1,27 @@
+{
+  "gold": "C N 2 6 6。",
+  "predicted": "CNR Lyon",
+  "unintelligible": false,
+  "wer": 0.6,
+  "werEdits": 3,
+  "werRefWords": 5,
+  "werNormalizedGold": "c n 二 六 六",
+  "werNormalizedPredicted": "c n r lyon",
+  "significantWer": 1,
+  "majorErrorsCount": 2,
+  "totalWordsCount": 5,
+  "sigWerNormalizedGold": "c n 二 六 六",
+  "sigWerNormalizedPredicted": "c n r lyon",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: '二' to 'r' at position 2",
+      "reason": "'二' is the Chinese character for '2', while 'r' is a completely different letter with no semantic equivalence. This changes the intended meaning significantly.",
+      "score": 1
+    },
+    {
+      "error": "Deletion: '六' at position 4",
+      "reason": "'六' is the Chinese character for '6', while 'lyon' is an unrelated word (a city name or a misspelling of 'lion'), which completely changes the meaning and makes the transcription incoherent.",
+      "score": 1
+    }
+  ]
+}

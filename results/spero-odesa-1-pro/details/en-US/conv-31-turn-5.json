@@ -1,0 +1,42 @@
+{
+  "gold": "1 2 1 2 1 2 3 4 5 6 7.",
+  "predicted": "1 21 21 234567.",
+  "unintelligible": false,
+  "wer": 0.6363636363636364,
+  "werEdits": 7,
+  "werRefWords": 11,
+  "werNormalizedGold": "one two one two one two three four five six seven",
+  "werNormalizedPredicted": "one twenty one twenty one two hundred thirty four thousand five hundred sixty seven",
+  "significantWer": 1,
+  "majorErrorsCount": 5,
+  "totalWordsCount": 11,
+  "sigWerNormalizedGold": "one two one two one two three four five six seven",
+  "sigWerNormalizedPredicted": "one twenty one twenty one two hundred thirty four thousand five hundred sixty seven",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: 'two' to 'twenty' at position 1",
+      "reason": "'Two' and 'twenty' are numerically and semantically very different, changing the meaning of the sequence.",
+      "score": 1
+    },
+    {
+      "error": "Substitution: 'two' to 'twenty' at position 3",
+      "reason": "'Two' and 'twenty' are numerically and semantically very different, changing the meaning of the sequence.",
+      "score": 1
+    },
+    {
+      "error": "Substitution: 'three' to 'thirty' at position 6",
+      "reason": "Inserting 'hundred' changes the number being represented, altering the meaning significantly.",
+      "score": 1
+    },
+    {
+      "error": "Insertion: 'thousand' at position 8",
+      "reason": "'Three' and 'thirty' are numerically very different, which changes the intended sequence.",
+      "score": 1
+    },
+    {
+      "error": "Substitution: 'six' to 'sixty' at position 9",
+      "reason": "Inserting 'thousand' changes the scale of the number, significantly altering the meaning.",
+      "score": 1
+    }
+  ]
+}

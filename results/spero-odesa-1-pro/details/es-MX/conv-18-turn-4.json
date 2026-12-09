@@ -1,0 +1,32 @@
+{
+  "gold": "No. Sí, ayúdeme. Deja que encuentre un lugar para anotar.",
+  "predicted": "No, sí, ayúdenme. Eh, deja, encuentro un lugar para anotar.",
+  "unintelligible": false,
+  "wer": 0.3,
+  "werEdits": 3,
+  "werRefWords": 10,
+  "werNormalizedGold": "no sí ayúdeme deja que encuentre un lugar para anotar",
+  "werNormalizedPredicted": "no sí ayúdenme deja encuentro un lugar para anotar",
+  "significantWer": 1,
+  "majorErrorsCount": 2,
+  "totalWordsCount": 10,
+  "sigWerNormalizedGold": "no sí ayúdeme deja que encuentre un lugar para anotar",
+  "sigWerNormalizedPredicted": "no sí ayúdenme deja encuentro un lugar para anotar",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: 'ayúdeme' to 'ayúdenme' at position 2",
+      "reason": "'Ayúdeme' is singular (help me), 'ayúdenme' is plural (help me, you all). The meaning is slightly changed but the intent is clear.",
+      "score": 2
+    },
+    {
+      "error": "Substitution: 'que' to 'encuentro' at position 4",
+      "reason": "'Que' (that) is a connector, while 'encuentro' (I find) is a verb. This changes the sentence structure and meaning significantly.",
+      "score": 1
+    },
+    {
+      "error": "Deletion: 'encuentre' at position 5",
+      "reason": "Omitting 'encuentre' (find) removes the verb needed for the intended meaning, making the sentence less coherent.",
+      "score": 1
+    }
+  ]
+}

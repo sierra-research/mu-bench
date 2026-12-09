@@ -1,0 +1,32 @@
+{
+  "gold": "Sẵn sàng. Vui lòng đọc lại giùm.",
+  "predicted": "Xin chào, xin cảm ơn cô, lòng gặp lại nhé mọi người.",
+  "unintelligible": false,
+  "wer": 1.4285714285714286,
+  "werEdits": 10,
+  "werRefWords": 7,
+  "werNormalizedGold": "sẵn sàng vui lòng đọc lại giùm",
+  "werNormalizedPredicted": "xin chào xin cảm ơn cô lòng gặp lại nhé mọi người",
+  "significantWer": 1,
+  "majorErrorsCount": 3,
+  "totalWordsCount": 7,
+  "sigWerNormalizedGold": "sẵn sàng vui lòng đọc lại giùm",
+  "sigWerNormalizedPredicted": "xin chào xin cảm ơn cô lòng gặp lại nhé mọi người",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: 'sẵn' to 'cảm' at position 0",
+      "reason": "'xin' (hello/please) is not present in the expected sentence and introduces a different greeting context, which changes the meaning.",
+      "score": 1
+    },
+    {
+      "error": "Substitution: 'đọc' to 'gặp' at position 4",
+      "reason": "'sẵn' (ready) and 'cảm' (thank/feel) are unrelated in meaning and this substitution changes the intent of the sentence.",
+      "score": 1
+    },
+    {
+      "error": "Substitution: 'giùm' to 'người' at position 6",
+      "reason": "'đọc' (read) and 'gặp' (meet) are completely different actions, which significantly alters the meaning.",
+      "score": 1
+    }
+  ]
+}

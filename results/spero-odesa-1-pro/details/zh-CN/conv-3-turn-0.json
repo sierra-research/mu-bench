@@ -1,0 +1,32 @@
+{
+  "gold": "我正在等待我的信用卡，想知道它的状态。",
+  "predicted": "我想在当代我的信用卡想踢想知道它的状态。",
+  "unintelligible": false,
+  "wer": 0.29411764705882354,
+  "werEdits": 5,
+  "werRefWords": 17,
+  "werNormalizedGold": "我正在等待我的信用卡 想知道它的状态",
+  "werNormalizedPredicted": "我想在当代我的信用卡想踢想知道它的状态",
+  "significantWer": 1,
+  "majorErrorsCount": 2,
+  "totalWordsCount": 17,
+  "sigWerNormalizedGold": "我 正 在 等 待 我 的 信 用 卡 想 知 道 它 的 状 态",
+  "sigWerNormalizedPredicted": "我 想 在 当 代 我 的 信 用 卡 想 踢 想 知 道 它 的 状 态",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: '正' to '想' at position 1",
+      "reason": "The substitution changes the meaning from 'currently' (正) to 'want' (想), which alters the temporal context of the sentence and makes it less coherent.",
+      "score": 1
+    },
+    {
+      "error": "Substitution: '等' to '当' at position 3",
+      "reason": "The substitution of 'waiting' (等) with 'contemporary' or 'when' (当) disrupts the intended meaning of the sentence, making it confusing.",
+      "score": 1
+    },
+    {
+      "error": "Insertion: '想' at position 10",
+      "reason": "The extra '想' (want) before '知道' (to know) is redundant but does not significantly change the overall meaning of the sentence.",
+      "score": 2
+    }
+  ]
+}

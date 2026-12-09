@@ -1,0 +1,27 @@
+{
+  "gold": "君玲 at email dot com。君玲 at email dot com。",
+  "predicted": "dreamling@email.com",
+  "unintelligible": false,
+  "wer": 0.6666666666666666,
+  "werEdits": 8,
+  "werRefWords": 12,
+  "werNormalizedGold": "君玲 at email dot com 君玲 at email dot com",
+  "werNormalizedPredicted": "dreamling at email dot com",
+  "significantWer": 1,
+  "majorErrorsCount": 2,
+  "totalWordsCount": 12,
+  "sigWerNormalizedGold": "君 玲 at email dot com 君 玲 at email dot com",
+  "sigWerNormalizedPredicted": "dreamling at email dot com",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: '君' to 'dreamling' at position 0",
+      "reason": "The name '君' (a Chinese name) is replaced with 'dreamling', which is a completely different word and not a name. This changes the identity and meaning significantly.",
+      "score": 1
+    },
+    {
+      "error": "Deletion: '玲' at position 1",
+      "reason": "The second part of the name '玲' is missing, resulting in an incomplete or incorrect name. This is a significant error as it changes the intended email address and identity.",
+      "score": 1
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "gold": "E-posta adresime erişimim şu sıralar yok da, yani farklı bir metot var mı acaba bana fatura göndermeniz için?",
+  "predicted": "Ya Apple'a sitesine erişimim, şifrelerim yok da yani farklı bir metot var mı acaba bana fatura göndermeniz için?",
+  "unintelligible": false,
+  "wer": 0.2777777777777778,
+  "werEdits": 5,
+  "werRefWords": 18,
+  "werNormalizedGold": "e posta adresime erişimim şu sıralar yok da farklı bir metot var mı acaba bana fatura göndermeniz için",
+  "werNormalizedPredicted": "apple a sitesine erişimim şifrelerim yok da farklı bir metot var mı acaba bana fatura göndermeniz için",
+  "significantWer": 1,
+  "majorErrorsCount": 2,
+  "totalWordsCount": 18,
+  "sigWerNormalizedGold": "e posta adresime erişimim şu sıralar yok da farklı bir metot var mı acaba bana fatura göndermeniz için",
+  "sigWerNormalizedPredicted": "apple a sitesine erişimim şifrelerim yok da farklı bir metot var mı acaba bana fatura göndermeniz için",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: 'e' to 'apple' at position 0",
+      "reason": "'e' (from 'e posta', meaning 'email') is replaced with 'apple', which is a completely different word and changes the meaning of the sentence significantly.",
+      "score": 1
+    },
+    {
+      "error": "Substitution: 'şu' to 'şifrelerim' at position 4",
+      "reason": "'şu' (meaning 'these' or 'currently') is replaced with 'şifrelerim' ('my passwords'), which changes the context and meaning of the sentence.",
+      "score": 1
+    },
+    {
+      "error": "Deletion: 'sıralar' at position 5",
+      "reason": "Omitting 'sıralar' ('these days') removes important temporal context from the sentence, affecting its meaning.",
+      "score": 2
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "gold": "你先告诉我的追踪号码。",
+  "predicted": "你先告诉我我的微信公众号吗？",
+  "unintelligible": false,
+  "wer": 0.6,
+  "werEdits": 6,
+  "werRefWords": 10,
+  "werNormalizedGold": "你先告诉我的追踪号码",
+  "werNormalizedPredicted": "你先告诉我我的微信公众号吗",
+  "significantWer": 1,
+  "majorErrorsCount": 3,
+  "totalWordsCount": 10,
+  "sigWerNormalizedGold": "你 先 告 诉 我 的 追 踪 号 码",
+  "sigWerNormalizedPredicted": "你 先 告 诉 我 我 的 微 信 公 众 号 吗",
+  "sigWerErrors": [
+    {
+      "error": "Insertion: '我' at position 5",
+      "reason": "The extra '我' (I) changes the sentence structure and meaning, making it less clear who is being referred to.",
+      "score": 1
+    },
+    {
+      "error": "Substitution: '追' to '公' at position 6",
+      "reason": "The insertion of '微' (from '微信', WeChat) introduces a completely different concept, shifting the topic from a tracking number to a WeChat public account.",
+      "score": 1
+    },
+    {
+      "error": "Substitution: '码' to '吗' at position 9",
+      "reason": "Substituting '追' (from '追踪号码', tracking number) with '公' (from '公众号', public account) changes the meaning of the sentence from asking about a tracking number to asking about a WeChat public account.",
+      "score": 1
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "gold": "Hayır son rakam 7 değil, 8 değil, 7 olacak. 45 67 ile bitecek.",
+  "predicted": "Hayır, son rakam yedi değil, sekiz değil yedi olacak. 4567 ile bitecek.",
+  "unintelligible": false,
+  "wer": 0.13333333333333333,
+  "werEdits": 2,
+  "werRefWords": 15,
+  "werNormalizedGold": "hayır son rakam yedi değil sekiz değil yedi olacak kırk beş altmış yedi ile bitecek",
+  "werNormalizedPredicted": "hayır son rakam yedi değil sekiz değil yedi olacak dört beş altı yedi ile bitecek",
+  "significantWer": 1,
+  "majorErrorsCount": 2,
+  "totalWordsCount": 15,
+  "sigWerNormalizedGold": "hayır son rakam yedi değil sekiz değil yedi olacak kırk beş altmış yedi ile bitecek",
+  "sigWerNormalizedPredicted": "hayır son rakam yedi değil sekiz değil yedi olacak dört beş altı yedi ile bitecek",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: 'kırk' to 'dört' at position 9",
+      "reason": "'kırk' means 'forty' and 'dört' means 'four'; this changes the number sequence significantly and alters the intended meaning.",
+      "score": 1
+    },
+    {
+      "error": "Substitution: 'altmış' to 'altı' at position 11",
+      "reason": "'altmış' means 'sixty' and 'altı' means 'six'; this is a significant change in the number sequence and affects the meaning.",
+      "score": 1
+    }
+  ]
+}

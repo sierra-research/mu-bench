@@ -1,0 +1,32 @@
+{
+  "gold": "Sí, eso es lo que no sé cómo encontrarlo, exacto.",
+  "predicted": "Sí, eso es lo que no no sé cómo encontrarlo.",
+  "unintelligible": false,
+  "wer": 0.5,
+  "werEdits": 5,
+  "werRefWords": 10,
+  "werNormalizedGold": "sí eso es lo que no sé cómo encontrarlo exacto",
+  "werNormalizedPredicted": "si eso es lo que no no se como encontrarlo",
+  "significantWer": 1,
+  "majorErrorsCount": 2,
+  "totalWordsCount": 10,
+  "sigWerNormalizedGold": "sí eso es lo que no sé cómo encontrarlo exacto",
+  "sigWerNormalizedPredicted": "si eso es lo que no no se como encontrarlo",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: 'sí' to 'si' at position 0",
+      "reason": "'sí' with accent means 'yes', while 'si' without accent means 'if'; in this context, the meaning is likely preserved, but the accent is important in Spanish. Minor error.",
+      "score": 2
+    },
+    {
+      "error": "Substitution: 'sé' to 'se' at position 6",
+      "reason": "The extra 'no' introduces a double negative, which can confuse the meaning of the sentence and make it less clear.",
+      "score": 1
+    },
+    {
+      "error": "Deletion: 'exacto' at position 9",
+      "reason": "'sé' (I know) vs 'se' (reflexive pronoun); this changes the meaning of the verb and can cause confusion. Significant error.",
+      "score": 1
+    }
+  ]
+}
