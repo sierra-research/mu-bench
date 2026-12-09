@@ -1,0 +1,32 @@
+{
+  "gold": "Let me confirm that code. I have C as in cat, N as in Nancy, 6 2 2 6 2 0 6.",
+  "predicted": "Let me confirm that code. I have C and cat and is in Nancy six two two six two zero six.",
+  "unintelligible": false,
+  "wer": 0.18181818181818182,
+  "werEdits": 4,
+  "werRefWords": 22,
+  "werNormalizedGold": "let me confirm that code i have c as in cat n as in nancy six two two six two zero six",
+  "werNormalizedPredicted": "let me confirm that code i have c and cat and is in nancy six two two six two zero six",
+  "significantWer": 1,
+  "majorErrorsCount": 2,
+  "totalWordsCount": 22,
+  "sigWerNormalizedGold": "let me confirm that code i have c as in cat n as in nancy six two two six two zero six",
+  "sigWerNormalizedPredicted": "let me confirm that code i have c and cat and is in nancy six two two six two zero six",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: 'as' to 'and' at position 8",
+      "reason": "'as in' is a standard phrase for spelling codes; 'and' changes the meaning and makes the phrase confusing, potentially derailing the intended spelling clarification.",
+      "score": 1
+    },
+    {
+      "error": "Deletion: 'in' at position 9",
+      "reason": "Omitting 'in' from 'as in' disrupts the standard spelling clarification phrase, making the sentence less clear but not entirely incoherent.",
+      "score": 2
+    },
+    {
+      "error": "Substitution: 'n' to 'and' at position 11",
+      "reason": "'n as in nancy' is a standard spelling phrase; substituting 'n' with 'and' makes the code unclear and could lead to misunderstanding the intended letter, which is a significant error.",
+      "score": 1
+    }
+  ]
+}
