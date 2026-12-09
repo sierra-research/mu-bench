@@ -1,0 +1,42 @@
+{
+  "gold": "Hello? Can you give what is 7 6 2?",
+  "predicted": "No, can can you can you give me what is this? It's seven seven six two.",
+  "unintelligible": false,
+  "wer": 1.0,
+  "werEdits": 9,
+  "werRefWords": 9,
+  "werNormalizedGold": "hello can you give what is seven six two",
+  "werNormalizedPredicted": "no can can you can you give me what is this it is seven seven six two",
+  "significantWer": 1,
+  "majorErrorsCount": 2,
+  "totalWordsCount": 9,
+  "sigWerNormalizedGold": "hello can you give what is seven six two",
+  "sigWerNormalizedPredicted": "no can can you can you give me what is this it is seven seven six two",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: 'hello' to 'no' at position 0",
+      "reason": "Replaces a greeting with a negation, which changes the tone and meaning of the sentence.",
+      "score": 1
+    },
+    {
+      "error": "Insertion: 'can' at position 2",
+      "reason": "Repeating 'can' does not change the overall meaning, but is a minor fluency error.",
+      "score": 2
+    },
+    {
+      "error": "Insertion: 'can' at position 3",
+      "reason": "Another repetition of 'can', which is redundant but does not alter the meaning.",
+      "score": 2
+    },
+    {
+      "error": "Insertion: 'me' at position 4",
+      "reason": "Adding 'me' slightly changes the sentence structure but does not significantly alter the meaning.",
+      "score": 2
+    },
+    {
+      "error": "Insertion: 'this' at position 6",
+      "reason": "Inserting 'this' introduces ambiguity and could confuse the meaning of the question.",
+      "score": 1
+    }
+  ]
+}
