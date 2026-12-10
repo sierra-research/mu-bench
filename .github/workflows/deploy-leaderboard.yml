@@ -1,17 +1,12 @@
 name: Deploy Leaderboard
 
+# GitHub restricts pull_request_target on public repositories by default, so
+# that event now fails at startup. Push covers the same ground: every merge to
+# main produces one.
 on:
   push:
     branches:
       - main
-    paths:
-      - "leaderboard/**"
-      - "results/leaderboard.json"
-  # Avoid GitHub's changed-file cap for large generated-results merges.
-  # Inspect the merge diff in the job instead of filtering this event by path.
-  pull_request_target:
-    types: [closed]
-    branches: [main]
   # Manual escape hatch for re-publishing the current state of main.
   workflow_dispatch:
 
@@ -22,7 +17,6 @@ permissions:
 
 jobs:
   changes:
-    if: github.event_name != 'pull_request_target' || github.event.pull_request.merged == true
     runs-on: ubuntu-latest
     outputs:
       deploy: ${{ steps.check.outputs.deploy }}
@@ -31,15 +25,18 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
+      # Inspect the pushed diff here rather than filtering the event by path:
+      # GitHub's path filters ignore anything past the changed-file cap, which
+      # a generated-results merge blows through.
       - name: Check merged files
         id: check
         env:
           EVENT_NAME: ${{ github.event_name }}
-          MERGE_SHA: ${{ github.event.pull_request.merge_commit_sha }}
+          PUSH_SHA: ${{ github.sha }}
         run: |
-          if [ "$EVENT_NAME" != pull_request_target ]; then
+          if [ "$EVENT_NAME" != push ]; then
             echo "deploy=true" >> "$GITHUB_OUTPUT"
-          elif git diff --name-only "${MERGE_SHA}^1" "$MERGE_SHA" -- leaderboard/ results/leaderboard.json | grep -q .; then
+          elif git diff --name-only "${PUSH_SHA}^1" "$PUSH_SHA" -- leaderboard/ results/leaderboard.json | grep -q .; then
             echo "deploy=true" >> "$GITHUB_OUTPUT"
           fi
 
@@ -56,7 +53,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          # The closed-PR event's default ref may predate the merged results.
           ref: main
 
       - name: Set up Node.js

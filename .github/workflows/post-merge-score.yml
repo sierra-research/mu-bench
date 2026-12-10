@@ -1,11 +1,11 @@
 name: Post-Merge Score
 
+# GitHub restricts pull_request_target on public repositories by default, so
+# that event now fails at startup. A merge to main pushes a commit, and the
+# detect job below works out which submission PR it came from.
 on:
-  pull_request_target:
-    types: [closed]
+  push:
     branches: [main]
-    paths:
-      - "submissions/raw/**"
   workflow_dispatch:
     inputs:
       submission_pr:
@@ -22,8 +22,83 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Gate the expensive job: every push to main lands here, including the
+  # results merges this workflow itself produces. Only a push that touches
+  # submissions/raw/ gets scored. The diff is inspected here rather than in an
+  # event path filter, which ignores anything past GitHub's changed-file cap.
+  detect:
+    runs-on: ubuntu-latest
+    outputs:
+      pr: ${{ steps.detect.outputs.pr }}
+      sha: ${{ steps.detect.outputs.sha }}
+      dir: ${{ steps.detect.outputs.dir }}
+      name: ${{ steps.detect.outputs.name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Detect and validate submission directory name
+        id: detect
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_PR: ${{ inputs.submission_pr }}
+          PUSH_SHA: ${{ github.sha }}
+        run: |
+          if [ "$EVENT_NAME" = workflow_dispatch ]; then
+            PR_NUMBER="$INPUT_PR"
+            if ! [[ "$PR_NUMBER" =~ ^[0-9]+$ ]]; then
+              echo "ERROR: submission_pr must be a PR number"
+              exit 1
+            fi
+            PR_JSON=$(gh api "repos/$GH_REPO/pulls/$PR_NUMBER")
+            echo "$PR_JSON" | jq -e '.merged == true and .base.ref == "main"' > /dev/null
+            MERGE_SHA=$(echo "$PR_JSON" | jq -r '.merge_commit_sha')
+          else
+            MERGE_SHA="$PUSH_SHA"
+            PR_NUMBER=$(gh api "repos/$GH_REPO/commits/$MERGE_SHA/pulls" \
+              --jq '[.[] | select(.merged_at != null and .base.ref == "main")][0].number // empty')
+            if [ -z "$PR_NUMBER" ]; then
+              echo "No merged PR found for $MERGE_SHA — nothing to score"
+              exit 0
+            fi
+          fi
+          echo "Merge commit: $MERGE_SHA (PR #$PR_NUMBER)"
+          CHANGED_FILES=$(git diff --name-only "${MERGE_SHA}^1" "${MERGE_SHA}" -- submissions/raw/)
+          DIRS=$(echo "$CHANGED_FILES" | sed 's|^\(submissions/raw/[^/]*\)/.*|\1|' | sort -u)
+          if [ -z "$DIRS" ]; then
+            echo "No submission directory detected"
+            # A results merge, a docs change: expected on push, an error when
+            # a maintainer asked for this PR to be scored.
+            if [ "$EVENT_NAME" = workflow_dispatch ]; then
+              exit 1
+            fi
+            exit 0
+          fi
+          DIR_COUNT=$(echo "$DIRS" | wc -l | tr -d ' ')
+          if [ "$DIR_COUNT" -gt 1 ]; then
+            echo "ERROR: Multiple submission directories detected. PRs should contain exactly one submission."
+            echo "$DIRS"
+            exit 1
+          fi
+          SUBMISSION_DIR=$(echo "$DIRS" | head -1)
+          SUBMISSION_NAME=$(basename "$SUBMISSION_DIR")
+          if ! echo "$SUBMISSION_NAME" | grep -qE '^[a-zA-Z0-9_-]+$'; then
+            echo "ERROR: Submission directory name contains disallowed characters: $SUBMISSION_NAME"
+            exit 1
+          fi
+          echo "pr=$PR_NUMBER" >> "$GITHUB_OUTPUT"
+          echo "sha=$MERGE_SHA" >> "$GITHUB_OUTPUT"
+          echo "dir=$SUBMISSION_DIR" >> "$GITHUB_OUTPUT"
+          echo "name=$SUBMISSION_NAME" >> "$GITHUB_OUTPUT"
+          echo "Detected submission: $SUBMISSION_DIR"
+
   score-and-commit:
-    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.merged == true
+    needs: detect
+    if: needs.detect.outputs.dir != ''
     runs-on: ubuntu-latest
     environment: scoring
     steps:
@@ -42,45 +117,6 @@ jobs:
           ref: main
           fetch-depth: 0
 
-      - name: Detect and validate submission directory name
-        id: detect
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          PR_NUMBER: ${{ inputs.submission_pr || github.event.pull_request.number }}
-        run: |
-          if ! [[ "$PR_NUMBER" =~ ^[0-9]+$ ]]; then
-            echo "ERROR: submission_pr must be a PR number"
-            exit 1
-          fi
-          PR_JSON=$(gh api "repos/$GH_REPO/pulls/$PR_NUMBER")
-          echo "$PR_JSON" | jq -e '.merged == true and .base.ref == "main"' > /dev/null
-          MERGE_SHA=$(echo "$PR_JSON" | jq -r '.merge_commit_sha')
-          echo "pr=$PR_NUMBER" >> "$GITHUB_OUTPUT"
-          echo "sha=$MERGE_SHA" >> "$GITHUB_OUTPUT"
-          echo "Merge commit: $MERGE_SHA"
-          CHANGED_FILES=$(git diff --name-only "${MERGE_SHA}^1" "${MERGE_SHA}" -- submissions/raw/)
-          DIRS=$(echo "$CHANGED_FILES" | sed 's|^\(submissions/raw/[^/]*\)/.*|\1|' | sort -u)
-          if [ -z "$DIRS" ]; then
-            echo "No submission directory detected"
-            exit 1
-          fi
-          DIR_COUNT=$(echo "$DIRS" | wc -l | tr -d ' ')
-          if [ "$DIR_COUNT" -gt 1 ]; then
-            echo "ERROR: Multiple submission directories detected. PRs should contain exactly one submission."
-            echo "$DIRS"
-            exit 1
-          fi
-          SUBMISSION_DIR=$(echo "$DIRS" | head -1)
-          SUBMISSION_NAME=$(basename "$SUBMISSION_DIR")
-          if ! echo "$SUBMISSION_NAME" | grep -qE '^[a-zA-Z0-9_-]+$'; then
-            echo "ERROR: Submission directory name contains disallowed characters: $SUBMISSION_NAME"
-            exit 1
-          fi
-          echo "dir=$SUBMISSION_DIR" >> "$GITHUB_OUTPUT"
-          echo "name=$SUBMISSION_NAME" >> "$GITHUB_OUTPUT"
-          echo "Detected submission: $SUBMISSION_DIR"
-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -90,7 +126,7 @@ jobs:
         run: pip install -e .[scoring]
 
       - name: Validate submission
-        run: python scoring/validate.py "${{ steps.detect.outputs.dir }}" --manifest manifest.json
+        run: python scoring/validate.py "${{ needs.detect.outputs.dir }}" --manifest manifest.json
 
       - name: Inject scoring prompts
         env:
@@ -121,16 +157,16 @@ jobs:
       - name: Restore normalized cache
         uses: actions/cache@v4
         with:
-          path: submissions/normalized/${{ steps.detect.outputs.name }}
-          key: normalize-v1-${{ steps.detect.outputs.name }}-${{ steps.detect.outputs.pr }}-${{ steps.detect.outputs.sha }}
+          path: submissions/normalized/${{ needs.detect.outputs.name }}
+          key: normalize-v1-${{ needs.detect.outputs.name }}-${{ needs.detect.outputs.pr }}-${{ needs.detect.outputs.sha }}
           restore-keys: |
-            normalize-v1-${{ steps.detect.outputs.name }}-${{ steps.detect.outputs.pr }}-
+            normalize-v1-${{ needs.detect.outputs.name }}-${{ needs.detect.outputs.pr }}-
 
       - name: Invalidate stale normalized files
         run: |
           python scripts/invalidate_normalized_cache.py invalidate \
-            --submission-dir "${{ steps.detect.outputs.dir }}" \
-            --normalized-dir "submissions/normalized/${{ steps.detect.outputs.name }}" \
+            --submission-dir "${{ needs.detect.outputs.dir }}" \
+            --normalized-dir "submissions/normalized/${{ needs.detect.outputs.name }}" \
             --judge-model gpt-4.1-2025-04-14 \
             --judge-temperature 0.0 \
             --judge-seed 7 \
@@ -144,16 +180,16 @@ jobs:
           SCORING_SEED: "7"
         run: |
           python -m scoring.normalize \
-            --submission-dir "${{ steps.detect.outputs.dir }}" \
+            --submission-dir "${{ needs.detect.outputs.dir }}" \
             --manifest manifest.json \
-            --output-dir "submissions/normalized/${{ steps.detect.outputs.name }}" \
+            --output-dir "submissions/normalized/${{ needs.detect.outputs.name }}" \
             --num-workers 25
 
       - name: Update normalized cache metadata
         run: |
           python scripts/invalidate_normalized_cache.py update \
-            --submission-dir "${{ steps.detect.outputs.dir }}" \
-            --normalized-dir "submissions/normalized/${{ steps.detect.outputs.name }}" \
+            --submission-dir "${{ needs.detect.outputs.dir }}" \
+            --normalized-dir "submissions/normalized/${{ needs.detect.outputs.name }}" \
             --judge-model gpt-4.1-2025-04-14 \
             --judge-temperature 0.0 \
             --judge-seed 7 \
@@ -166,16 +202,16 @@ jobs:
       - name: Restore results cache
         uses: actions/cache@v4
         with:
-          path: results/${{ steps.detect.outputs.name }}
-          key: results-v1-${{ steps.detect.outputs.name }}-${{ steps.detect.outputs.pr }}-${{ steps.detect.outputs.sha }}
+          path: results/${{ needs.detect.outputs.name }}
+          key: results-v1-${{ needs.detect.outputs.name }}-${{ needs.detect.outputs.pr }}-${{ needs.detect.outputs.sha }}
           restore-keys: |
-            results-v1-${{ steps.detect.outputs.name }}-${{ steps.detect.outputs.pr }}-
+            results-v1-${{ needs.detect.outputs.name }}-${{ needs.detect.outputs.pr }}-
 
       - name: Invalidate stale results
         run: |
           python scripts/invalidate_results_cache.py invalidate \
-            --normalized-dir "submissions/normalized/${{ steps.detect.outputs.name }}" \
-            --results-dir "results/${{ steps.detect.outputs.name }}" \
+            --normalized-dir "submissions/normalized/${{ needs.detect.outputs.name }}" \
+            --results-dir "results/${{ needs.detect.outputs.name }}" \
             --judge-model gpt-4.1-2025-04-14 \
             --judge-temperature 0.0 \
             --judge-seed 7 \
@@ -189,17 +225,17 @@ jobs:
           SCORING_SEED: "7"
         run: |
           python -m scoring.score \
-            --submission-dir "${{ steps.detect.outputs.dir }}" \
-            --normalized-dir "submissions/normalized/${{ steps.detect.outputs.name }}" \
+            --submission-dir "${{ needs.detect.outputs.dir }}" \
+            --normalized-dir "submissions/normalized/${{ needs.detect.outputs.name }}" \
             --manifest manifest.json \
-            --output-dir "results/${{ steps.detect.outputs.name }}" \
+            --output-dir "results/${{ needs.detect.outputs.name }}" \
             --num-workers 25
 
       - name: Update results cache metadata
         run: |
           python scripts/invalidate_results_cache.py update \
-            --normalized-dir "submissions/normalized/${{ steps.detect.outputs.name }}" \
-            --results-dir "results/${{ steps.detect.outputs.name }}" \
+            --normalized-dir "submissions/normalized/${{ needs.detect.outputs.name }}" \
+            --results-dir "results/${{ needs.detect.outputs.name }}" \
             --judge-model gpt-4.1-2025-04-14 \
             --judge-temperature 0.0 \
             --judge-seed 7 \
@@ -208,9 +244,9 @@ jobs:
       - name: Merge latency statistics into scores.json
         run: |
           python scripts/latency_stats.py \
-            --submission-dir "${{ steps.detect.outputs.dir }}" \
+            --submission-dir "${{ needs.detect.outputs.dir }}" \
             --manifest manifest.json \
-            --output-dir "results/${{ steps.detect.outputs.name }}"
+            --output-dir "results/${{ needs.detect.outputs.name }}"
 
       - name: Check judge-config consistency across providers
         run: python scripts/check_judge_drift.py --results-dir results
@@ -222,8 +258,8 @@ jobs:
         id: publish
         env:
           APP_SLUG: ${{ steps.app-token.outputs.app-slug }}
-          SUBMISSION_NAME: ${{ steps.detect.outputs.name }}
-          SOURCE_PR: ${{ steps.detect.outputs.pr }}
+          SUBMISSION_NAME: ${{ needs.detect.outputs.name }}
+          SOURCE_PR: ${{ needs.detect.outputs.pr }}
           GH_REPO: ${{ github.repository }}
         run: |
           git config user.name "${APP_SLUG}[bot]"
