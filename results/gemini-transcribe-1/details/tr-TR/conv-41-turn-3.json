@@ -1,0 +1,27 @@
+{
+  "gold": "Öncelikle bana bir kredi kartı limit artışı yapmak istiyorum ama öncelikle bana bir numaramı verir misin? Takip numaranı?",
+  "predicted": "Öncelikle bana bir kredi kartı gibi bir taksit yapmak istiyorum ama öncelikle bana bir numaramı verir misin, takip numaramı?",
+  "unintelligible": false,
+  "wer": 0.2222222222222222,
+  "werEdits": 4,
+  "werRefWords": 18,
+  "werNormalizedGold": "öncelikle bana bir kredi kartı limit artışı yapmak istiyorum ama öncelikle bana bir numaramı verir misin takip numaranı",
+  "werNormalizedPredicted": "öncelikle bana bir kredi kartı gibi bir taksit yapmak istiyorum ama öncelikle bana bir numaramı verir misin takip numaramı",
+  "significantWer": 1,
+  "majorErrorsCount": 2,
+  "totalWordsCount": 18,
+  "sigWerNormalizedGold": "öncelikle bana bir kredi kartı limit artışı yapmak istiyorum ama öncelikle bana bir numaramı verir misin takip numaranı",
+  "sigWerNormalizedPredicted": "öncelikle bana bir kredi kartı gibi bir taksit yapmak istiyorum ama öncelikle bana bir numaramı verir misin takip numaramı",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: 'limit' to 'bir' at position 5",
+      "reason": "'gibi' (like/as) changes the meaning of the sentence from requesting a credit card limit increase to something like a credit card, which alters the intent significantly.",
+      "score": 1
+    },
+    {
+      "error": "Substitution: 'numaranı' to 'numaramı' at position 17",
+      "reason": "Replacing 'limit' (limit) with 'bir' (a) removes the key concept of 'limit increase', making the request unclear and changing the meaning of the sentence.",
+      "score": 1
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "gold": "邮箱地址为林点美 at。",
+  "predicted": "我邮箱地址为0.mei@",
+  "unintelligible": false,
+  "wer": 0.3333333333333333,
+  "werEdits": 3,
+  "werRefWords": 9,
+  "werNormalizedGold": "邮箱地址为林点美 at",
+  "werNormalizedPredicted": "我邮箱地址为 零 点 mei at",
+  "significantWer": 1,
+  "majorErrorsCount": 1,
+  "totalWordsCount": 9,
+  "sigWerNormalizedGold": "邮 箱 地 址 为 林 点 美 at",
+  "sigWerNormalizedPredicted": "我 邮 箱 地 址 为 零 点 mei at",
+  "sigWerErrors": [
+    {
+      "error": "Insertion: '我' at position 0",
+      "reason": "The insertion of '我' (I) at the beginning does not change the meaning of the sentence, as it simply adds a subject and does not derail the meaning.",
+      "score": 2
+    },
+    {
+      "error": "Substitution: '林' to '零' at position 5",
+      "reason": "'林' (a surname, Lin) is substituted with '零' (zero), which completely changes the intended email address and makes it incorrect.",
+      "score": 1
+    },
+    {
+      "error": "Substitution: '美' to 'mei' at position 7",
+      "reason": "'美' (Mei, a name or part of a name) is replaced with 'mei' (pinyin for 美). While the meaning is preserved, the format is inconsistent (character vs. pinyin), but the intended meaning is still clear.",
+      "score": 2
+    }
+  ]
+}

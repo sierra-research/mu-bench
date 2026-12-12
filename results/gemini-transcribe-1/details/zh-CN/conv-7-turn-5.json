@@ -1,0 +1,27 @@
+{
+  "gold": "C N 3 7 8 9。",
+  "predicted": "CN38",
+  "unintelligible": false,
+  "wer": 0.3333333333333333,
+  "werEdits": 2,
+  "werRefWords": 6,
+  "werNormalizedGold": "c n 三 七 八 九",
+  "werNormalizedPredicted": "c n 三 八",
+  "significantWer": 1,
+  "majorErrorsCount": 2,
+  "totalWordsCount": 6,
+  "sigWerNormalizedGold": "c n 三 七 八 九",
+  "sigWerNormalizedPredicted": "c n 三 八",
+  "sigWerErrors": [
+    {
+      "error": "Deletion: '七' at position 3",
+      "reason": "Missing a digit in a sequence of numbers can significantly change the meaning, especially if these are meant to be read or entered as a code or list.",
+      "score": 1
+    },
+    {
+      "error": "Deletion: '九' at position 5",
+      "reason": "Omitting a digit from a sequence of numbers is a significant error, as it alters the intended sequence or code.",
+      "score": 1
+    }
+  ]
+}

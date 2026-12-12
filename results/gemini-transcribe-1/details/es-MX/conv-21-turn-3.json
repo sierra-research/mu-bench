@@ -1,0 +1,37 @@
+{
+  "gold": "El número de teléfono es 55 12 34 56 78.",
+  "predicted": "El número de teléfono es 552cios 345678.",
+  "unintelligible": false,
+  "wer": 0.4444444444444444,
+  "werEdits": 8,
+  "werRefWords": 18,
+  "werNormalizedGold": "el número de teléfono es cincuenta y cinco doce treinta y cuatro cincuenta y seis setenta y ocho",
+  "werNormalizedPredicted": "el número de teléfono es quinientos cincuenta y dos trescientos cuarenta y cinco mil seiscientos setenta y ocho",
+  "significantWer": 1,
+  "majorErrorsCount": 4,
+  "totalWordsCount": 18,
+  "sigWerNormalizedGold": "el número de teléfono es cincuenta y cinco doce treinta y cuatro cincuenta y seis setenta y ocho",
+  "sigWerNormalizedPredicted": "el número de teléfono es quinientos cincuenta y dos trescientos cuarenta y cinco mil seiscientos setenta y ocho",
+  "sigWerErrors": [
+    {
+      "error": "Insertion: 'quinientos' at position 5",
+      "reason": "'quinientos' (five hundred) is not part of the expected phone number sequence and changes the meaning of the number entirely.",
+      "score": 1
+    },
+    {
+      "error": "Substitution: 'cinco' to 'dos' at position 7",
+      "reason": "Changing 'cinco' (five) to 'dos' (two) alters a digit in the phone number, which is a significant error as it results in a different phone number.",
+      "score": 1
+    },
+    {
+      "error": "Substitution: 'cuatro' to 'cinco' at position 11",
+      "reason": "Changing 'cuatro' (four) to 'cinco' (five) alters a digit in the phone number, which is a significant error as it results in a different phone number.",
+      "score": 1
+    },
+    {
+      "error": "Deletion: 'seis' at position 14",
+      "reason": "Omitting 'seis' (six) removes a digit from the phone number, making it incorrect and incomplete.",
+      "score": 1
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "gold": "Anna Hanım merhabalar. Ben son internet faturamın miktarını öğrenmek istiyorum. Acaba ödendi mi, ödenmedi mi, o konuda bilgi verebilir misiniz acaba?",
+  "predicted": "Anla hanım merhabalar. Ben son internet faturamın miktarını öğrenmek istiyorum. Acaba ödendi mi, ödenmedi mi? Onu da bu konuda da bilgi verebilir misiniz acaba?",
+  "unintelligible": false,
+  "wer": 0.23809523809523808,
+  "werEdits": 5,
+  "werRefWords": 21,
+  "werNormalizedGold": "anna hanım merhabalar ben son internet faturamın miktarını öğrenmek istiyorum acaba ödendi mi ödenmedi mi o konuda bilgi verebilir misiniz acaba",
+  "werNormalizedPredicted": "anla hanım merhabalar ben son internet faturamın miktarını öğrenmek istiyorum acaba ödendi mi ödenmedi mi onu da bu konuda da bilgi verebilir misiniz acaba",
+  "significantWer": 1,
+  "majorErrorsCount": 1,
+  "totalWordsCount": 21,
+  "sigWerNormalizedGold": "anna hanım merhabalar ben son internet faturamın miktarını öğrenmek istiyorum acaba ödendi mi ödenmedi mi o konuda bilgi verebilir misiniz acaba",
+  "sigWerNormalizedPredicted": "anla hanım merhabalar ben son internet faturamın miktarını öğrenmek istiyorum acaba ödendi mi ödenmedi mi onu da bu konuda da bilgi verebilir misiniz acaba",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: 'anna' to 'anla' at position 0",
+      "reason": "'Anna' is a proper noun (name), 'anla' is a verb meaning 'understand' in Turkish. This changes the addressee from a person to a command, significantly altering the meaning.",
+      "score": 1
+    },
+    {
+      "error": "Substitution: 'o' to 'bu' at position 15",
+      "reason": "The insertion of 'onu' (meaning 'it') adds a redundant pronoun but does not significantly change the overall meaning of the sentence.",
+      "score": 2
+    },
+    {
+      "error": "Insertion: 'da' at position 17",
+      "reason": "'O konuda' means 'about that', while 'bu konuda' means 'about this'. The substitution slightly shifts the reference but does not derail the meaning.",
+      "score": 2
+    }
+  ]
+}

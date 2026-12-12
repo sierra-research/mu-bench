@@ -1,0 +1,27 @@
+{
+  "gold": "María punto López arroba email punto com.",
+  "predicted": "maría.@gmail.com",
+  "unintelligible": false,
+  "wer": 0.42857142857142855,
+  "werEdits": 3,
+  "werRefWords": 7,
+  "werNormalizedGold": "maría punto lópez arroba email punto com",
+  "werNormalizedPredicted": "maría arroba gmail punto com",
+  "significantWer": 1,
+  "majorErrorsCount": 2,
+  "totalWordsCount": 7,
+  "sigWerNormalizedGold": "maría punto lópez arroba email punto com",
+  "sigWerNormalizedPredicted": "maría arroba gmail punto com",
+  "sigWerErrors": [
+    {
+      "error": "Deletion: 'punto' at position 1",
+      "reason": "Omitting 'punto' (dot) in an email address changes the structure and can make the email invalid or unrecognizable.",
+      "score": 1
+    },
+    {
+      "error": "Substitution: 'email' to 'gmail' at position 4",
+      "reason": "Changing the domain from 'email' to 'gmail' alters the actual email address, which is a significant error as it would send to a different recipient.",
+      "score": 1
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "gold": "美，你说得不对，是美玲，美玲。",
+  "predicted": "梅你说的不对, 是梅玲梅玲。",
+  "unintelligible": false,
+  "wer": 0.2727272727272727,
+  "werEdits": 3,
+  "werRefWords": 11,
+  "werNormalizedGold": "美 你说得不对 是美玲 美玲",
+  "werNormalizedPredicted": "梅你说得不对 是梅玲梅玲",
+  "significantWer": 1,
+  "majorErrorsCount": 3,
+  "totalWordsCount": 11,
+  "sigWerNormalizedGold": "美 你 说 得 不 对 是 美 玲 美 玲",
+  "sigWerNormalizedPredicted": "梅 你 说 得 不 对 是 梅 玲 梅 玲",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: '美' to '梅' at position 0",
+      "reason": "'美' (měi, meaning 'beautiful') and '梅' (méi, meaning 'plum') are different characters with different meanings. If this is a person's name, substituting one for the other is a significant error as it changes the identity.",
+      "score": 1
+    },
+    {
+      "error": "Substitution: '美' to '梅' at position 7",
+      "reason": "Repeating the same substitution in a name context continues to change the identity, which is a significant error.",
+      "score": 1
+    },
+    {
+      "error": "Substitution: '美' to '梅' at position 9",
+      "reason": "Again, substituting '美' with '梅' in a name context is a significant error as it alters the proper noun.",
+      "score": 1
+    }
+  ]
+}

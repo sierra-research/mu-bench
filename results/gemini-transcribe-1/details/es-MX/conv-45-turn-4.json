@@ -1,0 +1,27 @@
+{
+  "gold": "Juan punto López y email punto com.",
+  "predicted": "juan.lopez y@gmail.com",
+  "unintelligible": false,
+  "wer": 0.42857142857142855,
+  "werEdits": 3,
+  "werRefWords": 7,
+  "werNormalizedGold": "juan punto lópez y email punto com",
+  "werNormalizedPredicted": "juan punto lopez y arroba gmail punto com",
+  "significantWer": 1,
+  "majorErrorsCount": 1,
+  "totalWordsCount": 7,
+  "sigWerNormalizedGold": "juan punto lópez y email punto com",
+  "sigWerNormalizedPredicted": "juan punto lopez y arroba gmail punto com",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: 'lópez' to 'lopez' at position 2",
+      "reason": "Accent is missing but the word is still clearly the same name, minor error for proper noun spelling variant.",
+      "score": 2
+    },
+    {
+      "error": "Substitution: 'email' to 'gmail' at position 4",
+      "reason": "'Arroba' (meaning '@') is inserted, which changes the structure of the email address and could confuse the actual address, significant error.",
+      "score": 1
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "gold": "Địa chỉ email là thu chấm trần a còng email chấm com.",
+  "predicted": "Địa chỉ email là thutranthu.tran@email.com.",
+  "unintelligible": false,
+  "wer": 0.16666666666666666,
+  "werEdits": 2,
+  "werRefWords": 12,
+  "werNormalizedGold": "địa chỉ email là thu chấm trần a còng email chấm com",
+  "werNormalizedPredicted": "địa chỉ email là thutranthu chấm tran a còng email chấm com",
+  "significantWer": 1,
+  "majorErrorsCount": 1,
+  "totalWordsCount": 12,
+  "sigWerNormalizedGold": "địa chỉ email là thu chấm trần a còng email chấm com",
+  "sigWerNormalizedPredicted": "địa chỉ email là thutranthu chấm tran a còng email chấm com",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: 'thu' to 'thutranthu' at position 4",
+      "reason": "'thutranthu' is a concatenation of 'thu', 'tran', and 'thu', which changes the structure and meaning of the email address, making it incorrect and potentially unusable.",
+      "score": 1
+    },
+    {
+      "error": "Substitution: 'trần' to 'tran' at position 6",
+      "reason": "'trần' is a Vietnamese name with a diacritic, while 'tran' is the non-accented version. The meaning is mostly preserved, but the loss of the diacritic could cause confusion in proper names.",
+      "score": 2
+    }
+  ]
+}

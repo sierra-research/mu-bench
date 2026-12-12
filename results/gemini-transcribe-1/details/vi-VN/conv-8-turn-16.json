@@ -1,0 +1,32 @@
+{
+  "gold": "Chưa. Số chính xác là 1 2 3 Lê Lợi, Hồ Chí Minh city, zip code 7 0 0 0 0 0, Việt Nam.",
+  "predicted": "Số chính xác là 123 Lê Lợi, Hồ Chí Minh City zip code 700000 Vietnam.",
+  "unintelligible": false,
+  "wer": 0.125,
+  "werEdits": 3,
+  "werRefWords": 24,
+  "werNormalizedGold": "chưa số chính xác là một hai ba lê lợi hồ chí minh city zip code bảy không không không không không việt nam",
+  "werNormalizedPredicted": "số chính xác là một hai ba lê lợi hồ chí minh city zip code bảy không không không không không vietnam",
+  "significantWer": 1,
+  "majorErrorsCount": 1,
+  "totalWordsCount": 24,
+  "sigWerNormalizedGold": "chưa số chính xác là một hai ba lê lợi hồ chí minh city zip code bảy không không không không không việt nam",
+  "sigWerNormalizedPredicted": "số chính xác là một hai ba lê lợi hồ chí minh city zip code bảy không không không không không vietnam",
+  "sigWerErrors": [
+    {
+      "error": "Deletion: 'chưa' at position 0",
+      "reason": "'chưa' means 'not yet' or 'still not' in Vietnamese; omitting it changes the meaning of the sentence significantly.",
+      "score": 1
+    },
+    {
+      "error": "Substitution: 'việt' to 'vietnam' at position 22",
+      "reason": "'việt nam' is the Vietnamese name for the country, while 'vietnam' is the English name; in this context, substituting both words with the English version does not significantly change the meaning.",
+      "score": 2
+    },
+    {
+      "error": "Deletion: 'nam' at position 23",
+      "reason": "'nam' is the second part of 'việt nam'; since 'vietnam' was used as a single word, the meaning is preserved.",
+      "score": 2
+    }
+  ]
+}

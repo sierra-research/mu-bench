@@ -1,0 +1,32 @@
+{
+  "gold": "Verildi. Başvuru numaram 975. Referans numaram ise 22 56 15.",
+  "predicted": "Verildi. Başvuru numaram 975. Referans numaram ise 225615.",
+  "unintelligible": false,
+  "wer": 0.3125,
+  "werEdits": 5,
+  "werRefWords": 16,
+  "werNormalizedGold": "verildi başvuru numaram dokuz yüz yetmiş beş referans numaram ise yirmi iki elli altı on beş",
+  "werNormalizedPredicted": "verildi başvuru numaram dokuz yüz yetmiş beş referans numaram ise iki yüz yirmi beş bin altı yüz on beş",
+  "significantWer": 1,
+  "majorErrorsCount": 1,
+  "totalWordsCount": 16,
+  "sigWerNormalizedGold": "verildi başvuru numaram dokuz yüz yetmiş beş referans numaram ise yirmi iki elli altı on beş",
+  "sigWerNormalizedPredicted": "verildi başvuru numaram dokuz yüz yetmiş beş referans numaram ise iki yüz yirmi beş bin altı yüz on beş",
+  "sigWerErrors": [
+    {
+      "error": "Insertion: 'iki' at position 10",
+      "reason": "The reference number is completely changed from '22 56 15' to '225,615', which is a significant change in the numeric value and would result in referencing a completely different number. This derails the meaning of the sentence as the reference number is critical information.",
+      "score": 1
+    },
+    {
+      "error": "Substitution: 'iki' to 'beş' at position 11",
+      "reason": "infra_error",
+      "score": 2
+    },
+    {
+      "error": "Insertion: 'yüz' at position 14",
+      "reason": "infra_error",
+      "score": 2
+    }
+  ]
+}

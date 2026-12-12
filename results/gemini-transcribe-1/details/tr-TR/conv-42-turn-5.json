@@ -1,0 +1,27 @@
+{
+  "gold": "İsmim Ahmet Arslan, Anna.",
+  "predicted": "İsmim Ahmet Arslanhan.",
+  "unintelligible": false,
+  "wer": 0.5,
+  "werEdits": 2,
+  "werRefWords": 4,
+  "werNormalizedGold": "ismim ahmet arslan anna",
+  "werNormalizedPredicted": "ismim ahmet arslanhan",
+  "significantWer": 1,
+  "majorErrorsCount": 2,
+  "totalWordsCount": 4,
+  "sigWerNormalizedGold": "ismim ahmet arslan anna",
+  "sigWerNormalizedPredicted": "ismim ahmet arslanhan",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: 'arslan' to 'arslanhan' at position 2",
+      "reason": "'arslanhan' appears to be a concatenation of 'arslan' and 'han', which could be a significant change if these are intended as separate names. This could confuse the identity or meaning, especially in a context where names are important.",
+      "score": 1
+    },
+    {
+      "error": "Deletion: 'anna' at position 3",
+      "reason": "Omitting 'anna' removes a whole name from the list, which is a significant error as it changes the set of names being transcribed.",
+      "score": 1
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "gold": "Doğrudur, evet.",
+  "predicted": "Colgate",
+  "unintelligible": false,
+  "wer": 1.0,
+  "werEdits": 2,
+  "werRefWords": 2,
+  "werNormalizedGold": "doğrudur evet",
+  "werNormalizedPredicted": "colgate",
+  "significantWer": 1,
+  "majorErrorsCount": 2,
+  "totalWordsCount": 2,
+  "sigWerNormalizedGold": "doğrudur evet",
+  "sigWerNormalizedPredicted": "colgate",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: 'doğrudur' to 'colgate' at position 0",
+      "reason": "'colgate' is a completely unrelated word to 'doğrudur' (which means 'correct' in Turkish), making the sentence incoherent and changing the meaning entirely.",
+      "score": 1
+    },
+    {
+      "error": "Deletion: 'evet' at position 1",
+      "reason": "The word 'evet' (meaning 'yes' in Turkish) is missing, which further removes the intended affirmation from the sentence, making the actual transcription significantly different in meaning.",
+      "score": 1
+    }
+  ]
+}

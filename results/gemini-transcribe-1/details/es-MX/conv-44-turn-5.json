@@ -1,0 +1,32 @@
+{
+  "gold": "Lo siento, Juan López.",
+  "predicted": "No es cierto. Juan Juan López, perdón.",
+  "unintelligible": false,
+  "wer": 1.25,
+  "werEdits": 5,
+  "werRefWords": 4,
+  "werNormalizedGold": "lo siento juan lópez",
+  "werNormalizedPredicted": "no es cierto juan juan lópez perdón",
+  "significantWer": 1,
+  "majorErrorsCount": 2,
+  "totalWordsCount": 4,
+  "sigWerNormalizedGold": "lo siento juan lópez",
+  "sigWerNormalizedPredicted": "no es cierto juan juan lópez perdón",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: 'lo' to 'es' at position 0",
+      "reason": "'no' introduces negation, which completely changes the meaning from an apology ('lo siento') to a denial.",
+      "score": 1
+    },
+    {
+      "error": "Insertion: 'juan' at position 3",
+      "reason": "'lo siento' means 'I'm sorry', while 'es cierto' means 'it's true'; this substitution changes the meaning entirely.",
+      "score": 1
+    },
+    {
+      "error": "Insertion: 'perdón' at position 4",
+      "reason": "Repeating the name 'juan' is redundant but does not significantly change the meaning.",
+      "score": 2
+    }
+  ]
+}

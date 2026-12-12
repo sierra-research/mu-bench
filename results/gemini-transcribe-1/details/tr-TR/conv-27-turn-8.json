@@ -1,0 +1,27 @@
+{
+  "gold": "Tabii. Zaynep nokta Arslan at email nokta com.",
+  "predicted": "zeynep.arslan@email.com",
+  "unintelligible": false,
+  "wer": 0.25,
+  "werEdits": 2,
+  "werRefWords": 8,
+  "werNormalizedGold": "tabii zaynep nokta arslan at email nokta com",
+  "werNormalizedPredicted": "zeynep nokta arslan at email nokta com",
+  "significantWer": 1,
+  "majorErrorsCount": 2,
+  "totalWordsCount": 8,
+  "sigWerNormalizedGold": "tabii zaynep nokta arslan at email nokta com",
+  "sigWerNormalizedPredicted": "zeynep nokta arslan at email nokta com",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: 'tabii' to 'zeynep' at position 0",
+      "reason": "'tabii' (which means 'of course' in Turkish) is omitted and replaced by 'zeynep' (a name), which shifts the meaning from an introductory word to a name, making the sentence start with the wrong word and losing the intended meaning.",
+      "score": 1
+    },
+    {
+      "error": "Deletion: 'zaynep' at position 1",
+      "reason": "The expected name 'zaynep' is missing, which is significant in an email address or identification context, as it changes the identity being referred to.",
+      "score": 1
+    }
+  ]
+}

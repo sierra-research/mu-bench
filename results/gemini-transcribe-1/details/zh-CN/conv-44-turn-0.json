@@ -1,0 +1,27 @@
+{
+  "gold": "想提高我的信用卡额度。",
+  "predicted": "想起我的信用卡额度。",
+  "unintelligible": false,
+  "wer": 0.2,
+  "werEdits": 2,
+  "werRefWords": 10,
+  "werNormalizedGold": "想提高我的信用卡额度",
+  "werNormalizedPredicted": "想起我的信用卡额度",
+  "significantWer": 1,
+  "majorErrorsCount": 2,
+  "totalWordsCount": 10,
+  "sigWerNormalizedGold": "想 提 高 我 的 信 用 卡 额 度",
+  "sigWerNormalizedPredicted": "想 起 我 的 信 用 卡 额 度",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: '提' to '起' at position 1",
+      "reason": "'提' (raise/increase) and '起' (start/recall) are completely different in meaning. This substitution changes the intent of the sentence from 'want to increase my credit card limit' to 'want to recall my credit card limit', which is a significant change in meaning.",
+      "score": 1
+    },
+    {
+      "error": "Deletion: '高' at position 2",
+      "reason": "Omitting '高' (increase) removes the key action of the sentence, making the sentence incomplete and further distorting the intended meaning.",
+      "score": 1
+    }
+  ]
+}

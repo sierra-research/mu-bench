@@ -1,0 +1,27 @@
+{
+  "gold": "你写了我的电子邮箱吗？",
+  "predicted": "那你写了我的电子邮件吗?",
+  "unintelligible": false,
+  "wer": 0.2,
+  "werEdits": 2,
+  "werRefWords": 10,
+  "werNormalizedGold": "你写了我的电子邮箱吗",
+  "werNormalizedPredicted": "那你写了我的电子邮件吗",
+  "significantWer": 1,
+  "majorErrorsCount": 1,
+  "totalWordsCount": 10,
+  "sigWerNormalizedGold": "你 写 了 我 的 电 子 邮 箱 吗",
+  "sigWerNormalizedPredicted": "那 你 写 了 我 的 电 子 邮 件 吗",
+  "sigWerErrors": [
+    {
+      "error": "Insertion: '那' at position 0",
+      "reason": "'那' (meaning 'then' or 'so') is a discourse marker and does not change the main meaning of the sentence.",
+      "score": 2
+    },
+    {
+      "error": "Substitution: '箱' to '件' at position 8",
+      "reason": "'邮箱' means 'email inbox/address', while '邮件' means 'email/message'. This changes the meaning from asking about the email address to asking about the email itself, which is a significant change in meaning.",
+      "score": 1
+    }
+  ]
+}

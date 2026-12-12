@@ -1,0 +1,37 @@
+{
+  "gold": "Necesito averiguar por qué no me llegó la tarjeta nueva. La tarjeta de crédito. ¿Qué pudo pasar?",
+  "predicted": "Necesito averiguar porque no me llegó la tarjeta nueva, la tarjeta de crédito. ¿Qué puedo pasar?",
+  "unintelligible": false,
+  "wer": 0.35294117647058826,
+  "werEdits": 6,
+  "werRefWords": 17,
+  "werNormalizedGold": "necesito averiguar por qué no me llegó la tarjeta nueva la tarjeta de crédito qué pudo pasar",
+  "werNormalizedPredicted": "necesito averiguar porque no me llego la tarjeta nueva la tarjeta de credito que puedo pasar",
+  "significantWer": 1,
+  "majorErrorsCount": 2,
+  "totalWordsCount": 17,
+  "sigWerNormalizedGold": "necesito averiguar por qué no me llegó la tarjeta nueva la tarjeta de crédito qué pudo pasar",
+  "sigWerNormalizedPredicted": "necesito averiguar porque no me llego la tarjeta nueva la tarjeta de credito que puedo pasar",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: 'por' to 'porque' at position 2",
+      "reason": "'por qué' (why) is split into two words, while 'porque' (because) is one word with a different meaning. This changes the meaning of the question.",
+      "score": 1
+    },
+    {
+      "error": "Deletion: 'qué' at position 3",
+      "reason": "'por qué' should be two words; omitting 'qué' further changes the meaning from 'why' to 'because', which alters the intent of the sentence.",
+      "score": 1
+    },
+    {
+      "error": "Substitution: 'llegó' to 'llego' at position 6",
+      "reason": "Accent missing in 'llego' vs 'llegó'. In this context, 'llegó' (it arrived) is correct, while 'llego' (I arrive) is a minor grammatical error but does not derail the meaning.",
+      "score": 2
+    },
+    {
+      "error": "Substitution: 'crédito' to 'credito' at position 13",
+      "reason": "Missing accent in 'crédito' vs 'credito'. This is a minor orthographic error and does not affect meaning.",
+      "score": 2
+    }
+  ]
+}

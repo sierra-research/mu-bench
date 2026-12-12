@@ -1,0 +1,27 @@
+{
+  "gold": "It's Ashley period Brown at email dot com.",
+  "predicted": "ashley.brown@email.com",
+  "unintelligible": false,
+  "wer": 0.3333333333333333,
+  "werEdits": 3,
+  "werRefWords": 9,
+  "werNormalizedGold": "it is ashley period brown at email dot com",
+  "werNormalizedPredicted": "ashley brown at email dot com",
+  "significantWer": 1,
+  "majorErrorsCount": 1,
+  "totalWordsCount": 9,
+  "sigWerNormalizedGold": "it is ashley period brown at email dot com",
+  "sigWerNormalizedPredicted": "ashley brown at email dot com",
+  "sigWerErrors": [
+    {
+      "error": "Deletion: 'it' at position 0",
+      "reason": "Omitting 'it is' removes the introductory phrase, but the main information (the name and email) is still clear and understandable. The meaning is mostly preserved.",
+      "score": 2
+    },
+    {
+      "error": "Deletion: 'period' at position 3",
+      "reason": "Omitting 'period' could cause confusion if 'ashley period brown' is a specific name or username, but in context it is likely a mishearing of 'ashley.brown' as an email address. This could lead to an incorrect email address, which is a significant error.",
+      "score": 1
+    }
+  ]
+}

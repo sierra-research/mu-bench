@@ -1,0 +1,27 @@
+{
+  "gold": "Hayır email ve telefon numarası yanlış. Emailde adımın son harfi P olacak. T değil, P. Zaynep, P.",
+  "predicted": "Hayır, e-mail ve telefon numarası yanlış. E-mail'de adımın son harfi p olacak, t değil, p. Zeynep.",
+  "unintelligible": false,
+  "wer": 0.11764705882352941,
+  "werEdits": 2,
+  "werRefWords": 17,
+  "werNormalizedGold": "hayır email ve telefon numarası yanlış emailde adımın son harfi p olacak t değil p zaynep p",
+  "werNormalizedPredicted": "hayır email ve telefon numarası yanlış emailde adımın son harfi p olacak t değil p zeynep",
+  "significantWer": 1,
+  "majorErrorsCount": 1,
+  "totalWordsCount": 17,
+  "sigWerNormalizedGold": "hayır email ve telefon numarası yanlış emailde adımın son harfi p olacak t değil p zaynep p",
+  "sigWerNormalizedPredicted": "hayır email ve telefon numarası yanlış emailde adımın son harfi p olacak t değil p zeynep",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: 'zaynep' to 'zeynep' at position 15",
+      "reason": "Minor misspelling of a proper noun, still recognizable as the same name.",
+      "score": 2
+    },
+    {
+      "error": "Deletion: 'p' at position 16",
+      "reason": "The final 'p' is explicitly mentioned as the last letter of the name, so omitting it could cause confusion about the correct spelling, which is significant in the context of spelling out an email or name.",
+      "score": 1
+    }
+  ]
+}

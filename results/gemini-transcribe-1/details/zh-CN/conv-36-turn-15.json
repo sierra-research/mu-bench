@@ -1,0 +1,27 @@
+{
+  "gold": "你好，能听见我说话吗？",
+  "predicted": "你好, 燃气文化。",
+  "unintelligible": false,
+  "wer": 0.7777777777777778,
+  "werEdits": 7,
+  "werRefWords": 9,
+  "werNormalizedGold": "你好 能听见我说话吗",
+  "werNormalizedPredicted": "你好 燃气文化",
+  "significantWer": 1,
+  "majorErrorsCount": 2,
+  "totalWordsCount": 9,
+  "sigWerNormalizedGold": "你 好 能 听 见 我 说 话 吗",
+  "sigWerNormalizedPredicted": "你 好 燃 气 文 化",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: '能' to '燃' at position 2",
+      "reason": "'能' means 'can' or 'able to', while '燃' means 'burn' or 'fuel'; this changes the meaning of the sentence significantly and makes it incoherent.",
+      "score": 1
+    },
+    {
+      "error": "Deletion: '说' at position 6",
+      "reason": "'说' means 'speak' or 'say', and its omission removes a key part of the sentence, making it incomplete and incoherent.",
+      "score": 1
+    }
+  ]
+}
