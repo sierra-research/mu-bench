@@ -1,0 +1,32 @@
+{
+  "gold": "Banka kartımın süresi geçmek üzere Anna. Bana yeni bir kart gönderebilir misin?",
+  "predicted": "Banka kartımı sözleşmek üzere bana yeni bir kart gönderebilir misin?",
+  "unintelligible": false,
+  "wer": 0.3333333333333333,
+  "werEdits": 4,
+  "werRefWords": 12,
+  "werNormalizedGold": "banka kartımın süresi geçmek üzere anna bana yeni bir kart gönderebilir misin",
+  "werNormalizedPredicted": "banka kartımı sözleşmek üzere bana yeni bir kart gönderebilir misin",
+  "significantWer": 1,
+  "majorErrorsCount": 1,
+  "totalWordsCount": 12,
+  "sigWerNormalizedGold": "banka kartımın süresi geçmek üzere anna bana yeni bir kart gönderebilir misin",
+  "sigWerNormalizedPredicted": "banka kartımı sözleşmek üzere bana yeni bir kart gönderebilir misin",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: 'kartımın' to 'kartımı' at position 1",
+      "reason": "'kartımın' (of my card) and 'kartımı' (my card as object) are different grammatical cases in Turkish; this changes the meaning of the sentence but does not derail it.",
+      "score": 2
+    },
+    {
+      "error": "Deletion: 'geçmek' at position 3",
+      "reason": "'süresi geçmek' means 'about to expire', while 'sözleşmek' means 'to make a contract' or 'to agree'; this is a significant change that makes the sentence incoherent.",
+      "score": 1
+    },
+    {
+      "error": "Deletion: 'anna' at position 5",
+      "reason": "Omitting 'anna' (a person's name) removes the addressee, which changes the context but the request is still understandable.",
+      "score": 2
+    }
+  ]
+}

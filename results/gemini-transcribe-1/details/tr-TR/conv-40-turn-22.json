@@ -1,0 +1,32 @@
+{
+  "gold": "Daha önce hesap ekstresi istemiştim, aylık. İstediğim şu ana kadar gelmedi, bana gönderebilir misin hesap ekstresini?",
+  "predicted": "Daha önce bir hesap ekstresi istemiştim aylık. Henüz şu ana kadar gelmedi. Bana gönderebilir misiniz hesap ekstresini?",
+  "unintelligible": false,
+  "wer": 0.1875,
+  "werEdits": 3,
+  "werRefWords": 16,
+  "werNormalizedGold": "daha önce hesap ekstresi istemiştim aylık istediğim şu ana kadar gelmedi bana gönderebilir misin hesap ekstresini",
+  "werNormalizedPredicted": "daha önce bir hesap ekstresi istemiştim aylık henüz şu ana kadar gelmedi bana gönderebilir misiniz hesap ekstresini",
+  "significantWer": 1,
+  "majorErrorsCount": 1,
+  "totalWordsCount": 16,
+  "sigWerNormalizedGold": "daha önce hesap ekstresi istemiştim aylık istediğim şu ana kadar gelmedi bana gönderebilir misin hesap ekstresini",
+  "sigWerNormalizedPredicted": "daha önce bir hesap ekstresi istemiştim aylık henüz şu ana kadar gelmedi bana gönderebilir misiniz hesap ekstresini",
+  "sigWerErrors": [
+    {
+      "error": "Insertion: 'bir' at position 2",
+      "reason": "'bir' (a/an) is an optional article in Turkish and does not change the overall meaning of the sentence.",
+      "score": 2
+    },
+    {
+      "error": "Substitution: 'istediğim' to 'henüz' at position 6",
+      "reason": "'istediğim' means 'that I wanted', while 'henüz' means 'yet/still'. This changes the meaning of the sentence, as it shifts from specifying the type of statement requested to a temporal qualifier, which can confuse the intent.",
+      "score": 1
+    },
+    {
+      "error": "Substitution: 'misin' to 'misiniz' at position 13",
+      "reason": "The difference is between informal ('misin') and formal/plural ('misiniz') forms of 'you'. The meaning remains the same, only the level of formality changes.",
+      "score": 3
+    }
+  ]
+}

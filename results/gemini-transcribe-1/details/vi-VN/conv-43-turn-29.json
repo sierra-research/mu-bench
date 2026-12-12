@@ -1,0 +1,27 @@
+{
+  "gold": "À, thôi. Được rồi.",
+  "predicted": "Ờ sorry.",
+  "unintelligible": false,
+  "wer": 1.0,
+  "werEdits": 3,
+  "werRefWords": 3,
+  "werNormalizedGold": "thôi được rồi",
+  "werNormalizedPredicted": "sorry",
+  "significantWer": 1,
+  "majorErrorsCount": 2,
+  "totalWordsCount": 3,
+  "sigWerNormalizedGold": "thôi được rồi",
+  "sigWerNormalizedPredicted": "sorry",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: 'thôi' to 'sorry' at position 0",
+      "reason": "'thôi' is a Vietnamese word meaning 'okay' or 'enough', while 'sorry' is an English apology; this is a substitution with a completely different meaning and language, derailing the sentence.",
+      "score": 1
+    },
+    {
+      "error": "Deletion: 'được' at position 1",
+      "reason": "'được' is missing from the actual transcription, further making the sentence incoherent and incomplete compared to the expected Vietnamese phrase.",
+      "score": 1
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "gold": "It is 1 2 1 2 1 2 3 4 5 6 7.",
+  "predicted": "is 12121234567",
+  "unintelligible": false,
+  "wer": 0.23076923076923078,
+  "werEdits": 3,
+  "werRefWords": 13,
+  "werNormalizedGold": "it is one two one two one two three four five six seven",
+  "werNormalizedPredicted": "is one two one two three four five six seven",
+  "significantWer": 1,
+  "majorErrorsCount": 1,
+  "totalWordsCount": 13,
+  "sigWerNormalizedGold": "it is one two one two one two three four five six seven",
+  "sigWerNormalizedPredicted": "is one two one two three four five six seven",
+  "sigWerErrors": [
+    {
+      "error": "Deletion: 'it' at position 0",
+      "reason": "Omitting 'it' removes the subject of the sentence, making the sentence incomplete and less coherent.",
+      "score": 1
+    },
+    {
+      "error": "Deletion: 'one' at position 2",
+      "reason": "Removing one instance of 'one' slightly affects the repetition pattern but does not significantly change the overall meaning of the sequence.",
+      "score": 2
+    }
+  ]
+}

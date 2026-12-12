@@ -1,0 +1,42 @@
+{
+  "gold": "Xem hết luôn. Tiền, ngày gì. Xem hết luôn.",
+  "predicted": "Xem hết lương tiền rồi ngày rồi gì cũng xem hết.",
+  "unintelligible": false,
+  "wer": 0.5555555555555556,
+  "werEdits": 5,
+  "werRefWords": 9,
+  "werNormalizedGold": "xem hết luôn tiền ngày gì xem hết luôn",
+  "werNormalizedPredicted": "xem hết lương tiền rồi ngày rồi gì cũng xem hết",
+  "significantWer": 1,
+  "majorErrorsCount": 1,
+  "totalWordsCount": 9,
+  "sigWerNormalizedGold": "xem hết luôn tiền ngày gì xem hết luôn",
+  "sigWerNormalizedPredicted": "xem hết lương tiền rồi ngày rồi gì cũng xem hết",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: 'luôn' to 'lương' at position 2",
+      "reason": "'luôn' means 'always' while 'lương' means 'salary'; this changes the meaning of the sentence significantly.",
+      "score": 1
+    },
+    {
+      "error": "Insertion: 'rồi' at position 4",
+      "reason": "The insertion of 'rồi' ('already/then') adds extra meaning but does not derail the overall intent.",
+      "score": 2
+    },
+    {
+      "error": "Insertion: 'rồi' at position 5",
+      "reason": "Another insertion of 'rồi' adds redundancy but does not change the main meaning.",
+      "score": 2
+    },
+    {
+      "error": "Insertion: 'cũng' at position 6",
+      "reason": "The word 'cũng' ('also') adds emphasis but does not change the core meaning.",
+      "score": 2
+    },
+    {
+      "error": "Deletion: 'luôn' at position 8",
+      "reason": "Omitting 'luôn' ('always') slightly reduces emphasis but does not significantly change the meaning.",
+      "score": 2
+    }
+  ]
+}

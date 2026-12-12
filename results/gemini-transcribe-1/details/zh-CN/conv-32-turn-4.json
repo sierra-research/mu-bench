@@ -1,0 +1,27 @@
+{
+  "gold": "林梅 at email dot com。",
+  "predicted": "gmail @ email.com",
+  "unintelligible": false,
+  "wer": 0.3333333333333333,
+  "werEdits": 2,
+  "werRefWords": 6,
+  "werNormalizedGold": "林梅 at email dot com",
+  "werNormalizedPredicted": "gmail at email dot com",
+  "significantWer": 1,
+  "majorErrorsCount": 2,
+  "totalWordsCount": 6,
+  "sigWerNormalizedGold": "林 梅 at email dot com",
+  "sigWerNormalizedPredicted": "gmail at email dot com",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: '林' to 'gmail' at position 0",
+      "reason": "The expected word is a Chinese name, but it was replaced with 'gmail', which is an English email provider. This completely changes the meaning and identity in the email address.",
+      "score": 1
+    },
+    {
+      "error": "Deletion: '梅' at position 1",
+      "reason": "A part of the name is missing, which significantly alters the intended email address and could result in a completely different recipient.",
+      "score": 1
+    }
+  ]
+}

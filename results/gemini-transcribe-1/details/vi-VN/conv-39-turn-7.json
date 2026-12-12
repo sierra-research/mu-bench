@@ -1,0 +1,37 @@
+{
+  "gold": "Đúng rồi Anna. Chuẩn. Cảm ơn bạn nhá.",
+  "predicted": "Đúng rồi anh ạ, chuẩn đấy. Cảm ơn năm bạn nhé.",
+  "unintelligible": false,
+  "wer": 0.625,
+  "werEdits": 5,
+  "werRefWords": 8,
+  "werNormalizedGold": "đúng rồi anna chuẩn cảm ơn bạn nhá",
+  "werNormalizedPredicted": "đúng rồi anh ạ chuẩn đấy cảm ơn năm bạn nhé",
+  "significantWer": 1,
+  "majorErrorsCount": 3,
+  "totalWordsCount": 8,
+  "sigWerNormalizedGold": "đúng rồi anna chuẩn cảm ơn bạn nhá",
+  "sigWerNormalizedPredicted": "đúng rồi anh ạ chuẩn đấy cảm ơn năm bạn nhé",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: 'anna' to 'ạ' at position 2",
+      "reason": "'anh' is a pronoun meaning 'older brother' or a way to address a male, which changes the addressee from 'anna' (a name) to 'anh', altering the meaning of who is being addressed.",
+      "score": 1
+    },
+    {
+      "error": "Insertion: 'đấy' at position 4",
+      "reason": "'anna' is a proper noun (a person's name), while 'ạ' is a polite particle in Vietnamese, so this substitution removes the name and changes the meaning significantly.",
+      "score": 1
+    },
+    {
+      "error": "Insertion: 'năm' at position 6",
+      "reason": "'đấy' is an emphatic particle, its addition does not significantly change the meaning of the sentence.",
+      "score": 2
+    },
+    {
+      "error": "Substitution: 'nhá' to 'nhé' at position 7",
+      "reason": "'năm' means 'five' in Vietnamese and its insertion before 'bạn' (friend) is nonsensical in this context, making the sentence confusing and incoherent.",
+      "score": 1
+    }
+  ]
+}

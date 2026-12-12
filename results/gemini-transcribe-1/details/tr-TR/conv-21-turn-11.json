@@ -1,0 +1,32 @@
+{
+  "gold": "Email adresinde adımla soyadım arasında nokta olması lazım. Ahmet dot Arslan ya da Ahmet nokta Arslan olacak.",
+  "predicted": "E-mail adresinde adımla soyadım arasında nokta olması lazım. ahmet.arslan ya da ahmetarslan olacak.",
+  "unintelligible": false,
+  "wer": 0.23529411764705882,
+  "werEdits": 4,
+  "werRefWords": 17,
+  "werNormalizedGold": "email adresinde adımla soyadım arasında nokta olması lazım ahmet dot arslan ya da ahmet nokta arslan olacak",
+  "werNormalizedPredicted": "email adresinde adımla soyadım arasında nokta olması lazım ahmet arslan ya da ahmetarslan olacak",
+  "significantWer": 1,
+  "majorErrorsCount": 3,
+  "totalWordsCount": 17,
+  "sigWerNormalizedGold": "email adresinde adımla soyadım arasında nokta olması lazım ahmet dot arslan ya da ahmet nokta arslan olacak",
+  "sigWerNormalizedPredicted": "email adresinde adımla soyadım arasında nokta olması lazım ahmet arslan ya da ahmetarslan olacak",
+  "sigWerErrors": [
+    {
+      "error": "Deletion: 'dot' at position 9",
+      "reason": "'dot' is required to indicate the format of the email address (ahmet dot arslan), omitting it makes the instruction unclear and could lead to an incorrect email address.",
+      "score": 1
+    },
+    {
+      "error": "Substitution: 'ahmet' to 'ahmetarslan' at position 13",
+      "reason": "Combining 'ahmet' and 'arslan' into 'ahmetarslan' removes the separator, which is the key point of the instruction (having a dot or separator between the names). This changes the meaning significantly.",
+      "score": 1
+    },
+    {
+      "error": "Deletion: 'nokta' at position 14",
+      "reason": "'nokta' (dot) is explicitly mentioned as an alternative separator in the email address. Its omission removes a valid format option, which is important for the instruction.",
+      "score": 1
+    }
+  ]
+}

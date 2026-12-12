@@ -1,0 +1,27 @@
+{
+  "gold": "Sí. ¿Me podrías repetir? Porque se cortó un poco.",
+  "predicted": "¿Me podrías repetir? Porque se un poco.",
+  "unintelligible": false,
+  "wer": 0.2222222222222222,
+  "werEdits": 2,
+  "werRefWords": 9,
+  "werNormalizedGold": "sí me podrías repetir porque se cortó un poco",
+  "werNormalizedPredicted": "me podrías repetir porque se un poco",
+  "significantWer": 1,
+  "majorErrorsCount": 1,
+  "totalWordsCount": 9,
+  "sigWerNormalizedGold": "sí me podrías repetir porque se cortó un poco",
+  "sigWerNormalizedPredicted": "me podrías repetir porque se un poco",
+  "sigWerErrors": [
+    {
+      "error": "Deletion: 'sí' at position 0",
+      "reason": "Omitting 'sí' removes the affirmative or polite request, which can change the tone but not the core meaning of the request.",
+      "score": 2
+    },
+    {
+      "error": "Deletion: 'cortó' at position 6",
+      "reason": "Removing 'cortó' ('it cut off') omits the reason for the request, which is significant context for why repetition is needed. This changes the meaning of the sentence.",
+      "score": 1
+    }
+  ]
+}

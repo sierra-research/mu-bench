@@ -1,0 +1,32 @@
+{
+  "gold": "Anna Hanım merhabalar, öncelikle teşekkür ediyorum. Ben kredi kartı limitinin artırılmasını talep ediyorum. Bu konuda yardımcı olabilir misiniz?",
+  "predicted": "Hanım merhabalar. Öncelikle teşekkür ediyorum. Ben kredi kartı limitimin arttırılmasını talep ediyorum. Bu konuda bana yardımcı olabilir misiniz?",
+  "unintelligible": false,
+  "wer": 0.16666666666666666,
+  "werEdits": 3,
+  "werRefWords": 18,
+  "werNormalizedGold": "anna hanım merhabalar öncelikle teşekkür ediyorum ben kredi kartı limitinin artırılmasını talep ediyorum bu konuda yardımcı olabilir misiniz",
+  "werNormalizedPredicted": "hanım merhabalar öncelikle teşekkür ediyorum ben kredi kartı limitimin artırılmasını talep ediyorum bu konuda bana yardımcı olabilir misiniz",
+  "significantWer": 0,
+  "majorErrorsCount": 0,
+  "totalWordsCount": 18,
+  "sigWerNormalizedGold": "anna hanım merhabalar öncelikle teşekkür ediyorum ben kredi kartı limitinin artırılmasını talep ediyorum bu konuda yardımcı olabilir misiniz",
+  "sigWerNormalizedPredicted": "hanım merhabalar öncelikle teşekkür ediyorum ben kredi kartı limitimin artırılmasını talep ediyorum bu konuda bana yardımcı olabilir misiniz",
+  "sigWerErrors": [
+    {
+      "error": "Deletion: 'anna' at position 0",
+      "reason": "Omitting the name 'anna' removes the direct address to the person, which is significant in a customer service context as it personalizes the message.",
+      "score": 2
+    },
+    {
+      "error": "Substitution: 'limitinin' to 'limitimin' at position 9",
+      "reason": "The substitution changes the possessive from 'of the limit' to 'of my limit', which slightly alters the meaning but does not derail the overall intent of requesting a credit card limit increase.",
+      "score": 2
+    },
+    {
+      "error": "Insertion: 'bana' at position 15",
+      "reason": "Adding 'bana' (to me) is redundant in this context and does not change the overall meaning of the request for help.",
+      "score": 3
+    }
+  ]
+}

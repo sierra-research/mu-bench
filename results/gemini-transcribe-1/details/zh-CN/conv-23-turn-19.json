@@ -1,0 +1,27 @@
+{
+  "gold": "唉呀，你听到吗？",
+  "predicted": "哎呀, 你听懂吗?",
+  "unintelligible": false,
+  "wer": 0.3333333333333333,
+  "werEdits": 2,
+  "werRefWords": 6,
+  "werNormalizedGold": "唉呀你听到吗",
+  "werNormalizedPredicted": "哎呀 你听懂吗",
+  "significantWer": 1,
+  "majorErrorsCount": 1,
+  "totalWordsCount": 6,
+  "sigWerNormalizedGold": "唉 呀 你 听 到 吗",
+  "sigWerNormalizedPredicted": "哎 呀 你 听 懂 吗",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: '唉' to '哎' at position 0",
+      "reason": "'唉' and '哎' are both interjections with similar pronunciation and function in Chinese, so the meaning is not affected.",
+      "score": 3
+    },
+    {
+      "error": "Substitution: '到' to '懂' at position 4",
+      "reason": "'到' (arrive) and '懂' (understand) have different meanings, which changes the meaning of the sentence from 'Did you hear it?' to 'Did you understand it?'. This is a significant change in meaning.",
+      "score": 1
+    }
+  ]
+}

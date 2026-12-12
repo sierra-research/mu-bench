@@ -1,0 +1,27 @@
+{
+  "gold": "Không phải Trường Minh, mà là Trần Minh. Trần Minh. Tran Minh.",
+  "predicted": "Không phải Trần Minh mà là Trần Minh Trần Minh Trần Minh.",
+  "unintelligible": false,
+  "wer": 0.16666666666666666,
+  "werEdits": 2,
+  "werRefWords": 12,
+  "werNormalizedGold": "không phải trường minh mà là trần minh trần minh tran minh",
+  "werNormalizedPredicted": "không phải trần minh mà là trần minh trần minh trần minh",
+  "significantWer": 1,
+  "majorErrorsCount": 1,
+  "totalWordsCount": 12,
+  "sigWerNormalizedGold": "không phải trường minh mà là trần minh trần minh tran minh",
+  "sigWerNormalizedPredicted": "không phải trần minh mà là trần minh trần minh trần minh",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: 'trường' to 'trần' at position 2",
+      "reason": "'Trường Minh' and 'Trần Minh' are different names; substituting one for the other changes the identity being referred to, which is a significant error.",
+      "score": 1
+    },
+    {
+      "error": "Substitution: 'tran' to 'trần' at position 10",
+      "reason": "'tran minh' (without diacritics) is likely intended to be the same as 'trần minh' (with diacritics), so this is a minor error due to missing diacritics but the meaning is preserved.",
+      "score": 2
+    }
+  ]
+}

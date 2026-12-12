@@ -1,0 +1,32 @@
+{
+  "gold": "郡。我的姓名是郡凛。郡。",
+  "predicted": "我的姓名是俊林。",
+  "unintelligible": false,
+  "wer": 0.4444444444444444,
+  "werEdits": 4,
+  "werRefWords": 9,
+  "werNormalizedGold": "郡 我的姓名是郡凛 郡",
+  "werNormalizedPredicted": "我的姓名是俊林",
+  "significantWer": 1,
+  "majorErrorsCount": 3,
+  "totalWordsCount": 9,
+  "sigWerNormalizedGold": "郡 我 的 姓 名 是 郡 凛 郡",
+  "sigWerNormalizedPredicted": "我 的 姓 名 是 俊 林",
+  "sigWerErrors": [
+    {
+      "error": "Deletion: '郡' at position 0",
+      "reason": "The surname '郡' is omitted at the start, which is important for identifying the person's full name. This omission significantly changes the meaning and completeness of the name.",
+      "score": 1
+    },
+    {
+      "error": "Substitution: '郡' to '俊' at position 6",
+      "reason": "The surname '郡' is replaced with '俊', which is a different character and changes the person's name, leading to a significant error in identification.",
+      "score": 1
+    },
+    {
+      "error": "Deletion: '郡' at position 8",
+      "reason": "The final '郡' is omitted, which may be part of the full name or a repetition for emphasis; its omission affects the accuracy of the name transcription.",
+      "score": 1
+    }
+  ]
+}

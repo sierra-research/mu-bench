@@ -1,0 +1,27 @@
+{
+  "gold": "林梅 at email 点 com。",
+  "predicted": "email @ email.com",
+  "unintelligible": false,
+  "wer": 0.3333333333333333,
+  "werEdits": 2,
+  "werRefWords": 6,
+  "werNormalizedGold": "林梅 at email 点 com",
+  "werNormalizedPredicted": "email at email 点 com",
+  "significantWer": 1,
+  "majorErrorsCount": 2,
+  "totalWordsCount": 6,
+  "sigWerNormalizedGold": "林 梅 at email 点 com",
+  "sigWerNormalizedPredicted": "email at email 点 com",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: '林' to 'email' at position 0",
+      "reason": "The name '林' (a Chinese surname) is replaced with 'email', which is a completely different word and changes the meaning of the sentence significantly.",
+      "score": 1
+    },
+    {
+      "error": "Deletion: '梅' at position 1",
+      "reason": "The name '梅' (a Chinese given name) is omitted, resulting in the loss of important information (the full name), which significantly alters the intended meaning.",
+      "score": 1
+    }
+  ]
+}

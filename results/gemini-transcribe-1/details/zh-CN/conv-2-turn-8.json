@@ -1,0 +1,27 @@
+{
+  "gold": "美玲 at email dot com。",
+  "predicted": "@email.com 你听到的吗?",
+  "unintelligible": false,
+  "wer": 1.1666666666666667,
+  "werEdits": 7,
+  "werRefWords": 6,
+  "werNormalizedGold": "美玲 at email dot com",
+  "werNormalizedPredicted": "at email dot com 你听到的吗",
+  "significantWer": 1,
+  "majorErrorsCount": 2,
+  "totalWordsCount": 6,
+  "sigWerNormalizedGold": "美 玲 at email dot com",
+  "sigWerNormalizedPredicted": "at email dot com 你 听 到 的 吗",
+  "sigWerErrors": [
+    {
+      "error": "Deletion: '美' at position 0",
+      "reason": "The name '美 玲' is completely omitted, which is critical information (likely an email username or identifier). This omission makes the transcript incomplete and potentially unusable for its purpose.",
+      "score": 1
+    },
+    {
+      "error": "Insertion: '你' at position 6",
+      "reason": "The phrase '你 听 到 的 吗' is inserted in Chinese, which is not present in the expected transcript and changes the language and meaning of the sentence.",
+      "score": 1
+    }
+  ]
+}

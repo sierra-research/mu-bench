@@ -1,0 +1,27 @@
+{
+  "gold": "美玲 at email dot com。",
+  "predicted": "meiling@email.com",
+  "unintelligible": false,
+  "wer": 0.3333333333333333,
+  "werEdits": 2,
+  "werRefWords": 6,
+  "werNormalizedGold": "美玲 at email dot com",
+  "werNormalizedPredicted": "meiling at email dot com",
+  "significantWer": 1,
+  "majorErrorsCount": 2,
+  "totalWordsCount": 6,
+  "sigWerNormalizedGold": "美 玲 at email dot com",
+  "sigWerNormalizedPredicted": "meiling at email dot com",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: '美' to 'meiling' at position 0",
+      "reason": "The Chinese character '美' is replaced with the pinyin 'meiling', which is a romanized form and not the same as the original character. This changes the representation and could cause confusion, especially in contexts where the exact character is important (e.g., email addresses, names).",
+      "score": 1
+    },
+    {
+      "error": "Deletion: '玲' at position 1",
+      "reason": "The character '玲' is missing entirely from the actual transcription, which omits part of the name and significantly alters the intended meaning or identity.",
+      "score": 1
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "gold": "Tamam. Kredi kartı ile ilgili bir limit artışı talebim var. Onu yapmak istiyorum. Yardımcı olur musun bana?",
+  "predicted": "Tamam. Kredi kartımla ilgili bir limit artış talebim var. Onu yapmak istiyorum. Yardımcı olur musunuz bana?",
+  "unintelligible": false,
+  "wer": 0.23529411764705882,
+  "werEdits": 4,
+  "werRefWords": 17,
+  "werNormalizedGold": "tamam kredi kartı ile ilgili bir limit artışı talebim var onu yapmak istiyorum yardımcı olur musun bana",
+  "werNormalizedPredicted": "tamam kredi kartımla ilgili bir limit artış talebim var onu yapmak istiyorum yardımcı olur musunuz bana",
+  "significantWer": 0,
+  "majorErrorsCount": 0,
+  "totalWordsCount": 17,
+  "sigWerNormalizedGold": "tamam kredi kartı ile ilgili bir limit artışı talebim var onu yapmak istiyorum yardımcı olur musun bana",
+  "sigWerNormalizedPredicted": "tamam kredi kartımla ilgili bir limit artış talebim var onu yapmak istiyorum yardımcı olur musunuz bana",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: 'kartı' to 'kartımla' at position 2",
+      "reason": "'kartı' (the card) vs 'kartımla' (with my card) changes the possessive and adds the instrumental meaning, but in context both refer to the user's own card and the intent is clear.",
+      "score": 2
+    },
+    {
+      "error": "Deletion: 'ile' at position 3",
+      "reason": "'ile' (with) is omitted, but 'kartımla' already includes the meaning of 'with my card', so the meaning is preserved.",
+      "score": 3
+    },
+    {
+      "error": "Substitution: 'artışı' to 'artış' at position 7",
+      "reason": "'artışı' (the increase) vs 'artış' (increase) is a minor grammatical difference, does not affect the meaning.",
+      "score": 3
+    },
+    {
+      "error": "Substitution: 'musun' to 'musunuz' at position 15",
+      "reason": "Switches from informal 'musun' to formal 'musunuz', which is a register change but does not affect the meaning.",
+      "score": 3
+    }
+  ]
+}

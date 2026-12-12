@@ -1,0 +1,37 @@
+{
+  "gold": "Es 55 12 34 56 78.",
+  "predicted": "552345678",
+  "unintelligible": false,
+  "wer": 0.5,
+  "werEdits": 7,
+  "werRefWords": 14,
+  "werNormalizedGold": "es cincuenta y cinco doce treinta y cuatro cincuenta y seis setenta y ocho",
+  "werNormalizedPredicted": "cincuenta y cinco veintitrés cuarenta y cinco sesenta y siete ochenta y ocho",
+  "significantWer": 1,
+  "majorErrorsCount": 4,
+  "totalWordsCount": 14,
+  "sigWerNormalizedGold": "es cincuenta y cinco doce treinta y cuatro cincuenta y seis setenta y ocho",
+  "sigWerNormalizedPredicted": "cincuenta y cinco veintitrés cuarenta y cinco sesenta y siete ochenta y ocho",
+  "sigWerErrors": [
+    {
+      "error": "Deletion: 'es' at position 0",
+      "reason": "'es' is the verb 'is' in Spanish and its omission removes the introductory context of the sentence, which can significantly change the meaning.",
+      "score": 1
+    },
+    {
+      "error": "Substitution: 'doce' to 'veintitrés' at position 4",
+      "reason": "'doce' means 'twelve' and 'veintitrés' means 'twenty-three'; substituting one number for another is a significant error, especially in a sequence of numbers.",
+      "score": 1
+    },
+    {
+      "error": "Substitution: 'cuatro' to 'cinco' at position 7",
+      "reason": "'cuatro' means 'four' and 'cinco' means 'five'; substituting one number for another is a significant error in a numeric sequence.",
+      "score": 1
+    },
+    {
+      "error": "Substitution: 'seis' to 'siete' at position 10",
+      "reason": "'seis' means 'six' and 'siete' means 'seven'; substituting one number for another is a significant error in a numeric sequence.",
+      "score": 1
+    }
+  ]
+}

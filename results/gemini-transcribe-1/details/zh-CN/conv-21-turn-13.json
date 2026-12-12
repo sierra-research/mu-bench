@@ -1,0 +1,37 @@
+{
+  "gold": "林美 at E M A I L 点 C O M。",
+  "predicted": "林美爱1mail.com",
+  "unintelligible": false,
+  "wer": 0.75,
+  "werEdits": 9,
+  "werRefWords": 12,
+  "werNormalizedGold": "林美 at e m a i l 点 c o m",
+  "werNormalizedPredicted": "林美爱 一 mail 点 com",
+  "significantWer": 1,
+  "majorErrorsCount": 4,
+  "totalWordsCount": 12,
+  "sigWerNormalizedGold": "林 美 at e m a i l 点 c o m",
+  "sigWerNormalizedPredicted": "林 美 爱 一 mail 点 com",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: 'at' to '爱' at position 2",
+      "reason": "'at' is part of an email address, while '爱' is a different Chinese character with unrelated meaning. This changes the intended email address and is a significant error.",
+      "score": 1
+    },
+    {
+      "error": "Deletion: 'a' at position 5",
+      "reason": "Missing 'a' in the spelled-out email address changes the spelling, which could result in an incorrect or undeliverable email address. This is a significant error.",
+      "score": 1
+    },
+    {
+      "error": "Substitution: 'c' to 'com' at position 9",
+      "reason": "'c' is part of the domain 'com', but substituting 'c' with 'com' at this position disrupts the expected spelling sequence. This is a significant error for a spelled-out email.",
+      "score": 1
+    },
+    {
+      "error": "Deletion: 'o' at position 10",
+      "reason": "Missing 'o' in the spelled-out 'com' means the email domain is incomplete, which is a significant error.",
+      "score": 1
+    }
+  ]
+}

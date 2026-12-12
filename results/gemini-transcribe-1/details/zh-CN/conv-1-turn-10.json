@@ -1,0 +1,27 @@
+{
+  "gold": "是美点玲 at email dot com。",
+  "predicted": "是meidian0@email.com",
+  "unintelligible": false,
+  "wer": 0.375,
+  "werEdits": 3,
+  "werRefWords": 8,
+  "werNormalizedGold": "是美点玲 at email dot com",
+  "werNormalizedPredicted": "是 meidian 零 at email dot com",
+  "significantWer": 1,
+  "majorErrorsCount": 2,
+  "totalWordsCount": 8,
+  "sigWerNormalizedGold": "是 美 点 玲 at email dot com",
+  "sigWerNormalizedPredicted": "是 meidian 零 at email dot com",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: '美' to 'meidian' at position 1",
+      "reason": "'美' is a single Chinese character, while 'meidian' is a pinyin-like string that does not correspond directly to '美'. This substitution makes the name unclear and could cause confusion in an email address, significantly altering the intended meaning.",
+      "score": 1
+    },
+    {
+      "error": "Deletion: '玲' at position 3",
+      "reason": "'玲' is a key part of the name in the email address. Its omission changes the email address and could result in failed communication, which is a significant error.",
+      "score": 1
+    }
+  ]
+}

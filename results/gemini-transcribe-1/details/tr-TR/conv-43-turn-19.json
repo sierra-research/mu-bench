@@ -1,0 +1,27 @@
+{
+  "gold": "Evet, ben hesap ekstresi istiyorum. Bana 2023 yılının hesap ekstresini gönderir misin?",
+  "predicted": "Evet var. Hesap ekstresi istiyorum. Bana 2022 yılının hesap ekstresini gönderir misin?",
+  "unintelligible": false,
+  "wer": 0.13333333333333333,
+  "werEdits": 2,
+  "werRefWords": 15,
+  "werNormalizedGold": "evet ben hesap ekstresi istiyorum bana iki bin yirmi üç yılının hesap ekstresini gönderir misin",
+  "werNormalizedPredicted": "evet var hesap ekstresi istiyorum bana iki bin yirmi iki yılının hesap ekstresini gönderir misin",
+  "significantWer": 1,
+  "majorErrorsCount": 2,
+  "totalWordsCount": 15,
+  "sigWerNormalizedGold": "evet ben hesap ekstresi istiyorum bana iki bin yirmi üç yılının hesap ekstresini gönderir misin",
+  "sigWerNormalizedPredicted": "evet var hesap ekstresi istiyorum bana iki bin yirmi iki yılının hesap ekstresini gönderir misin",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: 'ben' to 'var' at position 1",
+      "reason": "'ben' means 'I', while 'var' means 'there is/are'; this changes the subject and meaning of the sentence significantly.",
+      "score": 1
+    },
+    {
+      "error": "Substitution: 'üç' to 'iki' at position 9",
+      "reason": "'üç' means 'three' and 'iki' means 'two'; this changes the year being referenced, which is a significant factual error.",
+      "score": 1
+    }
+  ]
+}

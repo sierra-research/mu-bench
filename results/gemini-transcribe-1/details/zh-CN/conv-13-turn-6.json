@@ -1,0 +1,27 @@
+{
+  "gold": "C N 9 1 7。",
+  "predicted": "7917",
+  "unintelligible": false,
+  "wer": 0.4,
+  "werEdits": 2,
+  "werRefWords": 5,
+  "werNormalizedGold": "c n 九 一 七",
+  "werNormalizedPredicted": "七 九 一 七",
+  "significantWer": 1,
+  "majorErrorsCount": 2,
+  "totalWordsCount": 5,
+  "sigWerNormalizedGold": "c n 九 一 七",
+  "sigWerNormalizedPredicted": "七 九 一 七",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: 'c' to '七' at position 0",
+      "reason": "The letter 'c' is replaced by the Chinese character '七' (seven), which is a completely different character and meaning, derailing the intended content, especially in a sequence where each element is significant (such as a code or ID).",
+      "score": 1
+    },
+    {
+      "error": "Deletion: 'n' at position 1",
+      "reason": "The letter 'n' is missing from the sequence, which is significant in a context where each character matters (such as a code or spelled-out sequence). This omission changes the intended sequence.",
+      "score": 1
+    }
+  ]
+}

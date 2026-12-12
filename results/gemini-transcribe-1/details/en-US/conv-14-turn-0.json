@@ -1,0 +1,27 @@
+{
+  "gold": "Yeah. Hi. I'm looking for if I can get the latest invoice for my card.",
+  "predicted": "Hi, I'm looking for if I can get the latest invoice for my car card.",
+  "unintelligible": false,
+  "wer": 0.125,
+  "werEdits": 2,
+  "werRefWords": 16,
+  "werNormalizedGold": "yeah hi i am looking for if i can get the latest invoice for my card",
+  "werNormalizedPredicted": "hi i am looking for if i can get the latest invoice for my car card",
+  "significantWer": 1,
+  "majorErrorsCount": 1,
+  "totalWordsCount": 16,
+  "sigWerNormalizedGold": "yeah hi i am looking for if i can get the latest invoice for my card",
+  "sigWerNormalizedPredicted": "hi i am looking for if i can get the latest invoice for my car card",
+  "sigWerErrors": [
+    {
+      "error": "Deletion: 'yeah' at position 0",
+      "reason": "Omitting 'yeah' removes a conversational filler but does not affect the main meaning of the sentence.",
+      "score": 2
+    },
+    {
+      "error": "Insertion: 'car' at position 15",
+      "reason": "Inserting 'car' before 'card' changes the object being referred to, which could confuse the meaning (invoice for 'car card' vs 'card'). This significantly alters the intended meaning.",
+      "score": 1
+    }
+  ]
+}

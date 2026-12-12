@@ -1,0 +1,27 @@
+{
+  "gold": "El correo es María punto López email punto com.",
+  "predicted": "El correo es maria.lopez@myemail.com",
+  "unintelligible": false,
+  "wer": 0.4444444444444444,
+  "werEdits": 4,
+  "werRefWords": 9,
+  "werNormalizedGold": "el correo es maría punto lópez email punto com",
+  "werNormalizedPredicted": "el correo es maria punto lopez arroba myemail punto com",
+  "significantWer": 1,
+  "majorErrorsCount": 1,
+  "totalWordsCount": 9,
+  "sigWerNormalizedGold": "el correo es maría punto lópez email punto com",
+  "sigWerNormalizedPredicted": "el correo es maria punto lopez arroba myemail punto com",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: 'maría' to 'maria' at position 3",
+      "reason": "Accent missing on 'maría', but the name is still clearly recognizable and not a significant change in meaning.",
+      "score": 2
+    },
+    {
+      "error": "Substitution: 'lópez' to 'arroba' at position 5",
+      "reason": "'email' is replaced by 'arroba myemail', which changes the meaning from a generic email domain to a specific one, significantly altering the intended address.",
+      "score": 1
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "gold": "1 2 3 0 9 0 45 67.",
+  "predicted": "1230904567",
+  "unintelligible": false,
+  "wer": 0.2,
+  "werEdits": 2,
+  "werRefWords": 10,
+  "werNormalizedGold": "bir iki üç sıfır dokuz sıfır kırk beş altmış yedi",
+  "werNormalizedPredicted": "bir iki üç sıfır dokuz sıfır dört beş altı yedi",
+  "significantWer": 1,
+  "majorErrorsCount": 2,
+  "totalWordsCount": 10,
+  "sigWerNormalizedGold": "bir iki üç sıfır dokuz sıfır kırk beş altmış yedi",
+  "sigWerNormalizedPredicted": "bir iki üç sıfır dokuz sıfır dört beş altı yedi",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: 'kırk' to 'dört' at position 6",
+      "reason": "'kırk' means 'forty' and 'dört' means 'four' in Turkish; substituting 'forty' with 'four' changes the number sequence significantly, which is critical in contexts like phone numbers or codes.",
+      "score": 1
+    },
+    {
+      "error": "Substitution: 'altmış' to 'altı' at position 8",
+      "reason": "'altmış' means 'sixty' and 'altı' means 'six' in Turkish; substituting 'sixty' with 'six' changes the intended number, which is a significant error in a sequence of numbers.",
+      "score": 1
+    }
+  ]
+}

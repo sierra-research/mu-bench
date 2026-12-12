@@ -1,0 +1,32 @@
+{
+  "gold": "34 56 78.",
+  "predicted": "345678",
+  "unintelligible": false,
+  "wer": 0.6666666666666666,
+  "werEdits": 6,
+  "werRefWords": 9,
+  "werNormalizedGold": "treinta y cuatro cincuenta y seis setenta y ocho",
+  "werNormalizedPredicted": "trescientos cuarenta y cinco mil seiscientos setenta y ocho",
+  "significantWer": 1,
+  "majorErrorsCount": 3,
+  "totalWordsCount": 9,
+  "sigWerNormalizedGold": "treinta y cuatro cincuenta y seis setenta y ocho",
+  "sigWerNormalizedPredicted": "trescientos cuarenta y cinco mil seiscientos setenta y ocho",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: 'treinta' to 'cuarenta' at position 0",
+      "reason": "'Trescientos' (three hundred) is a major addition that changes the scale of the number being transcribed, resulting in a completely different value.",
+      "score": 1
+    },
+    {
+      "error": "Substitution: 'cuatro' to 'cinco' at position 2",
+      "reason": "'Cuatro' (four) and 'cinco' (five) are different numbers, which alters the meaning of the number sequence.",
+      "score": 1
+    },
+    {
+      "error": "Deletion: 'seis' at position 5",
+      "reason": "'Cincuenta' (fifty) and 'seiscientos' (six hundred) are very different numbers, which significantly alters the intended value.",
+      "score": 1
+    }
+  ]
+}

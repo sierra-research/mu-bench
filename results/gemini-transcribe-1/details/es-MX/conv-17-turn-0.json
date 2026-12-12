@@ -1,0 +1,37 @@
+{
+  "gold": "Buenos días. Es que compré una cosa y se duplicó el cargo y no sé cómo, qué hacer.",
+  "predicted": "Buenos días, es que compré una cosa y se duplicó el cargo y no sé cómo qué hacer.",
+  "unintelligible": false,
+  "wer": 0.3333333333333333,
+  "werEdits": 6,
+  "werRefWords": 18,
+  "werNormalizedGold": "buenos días es que compré una cosa y se duplicó el cargo y no sé cómo qué hacer",
+  "werNormalizedPredicted": "buenos dias es que compre una cosa y se duplico el cargo y no se como que hacer",
+  "significantWer": 0,
+  "majorErrorsCount": 0,
+  "totalWordsCount": 18,
+  "sigWerNormalizedGold": "buenos días es que compré una cosa y se duplicó el cargo y no sé cómo qué hacer",
+  "sigWerNormalizedPredicted": "buenos dias es que compre una cosa y se duplico el cargo y no se como que hacer",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: 'días' to 'dias' at position 1",
+      "reason": "Missing accent on 'i' in 'días', but the meaning is unchanged and the word is still clearly 'días'.",
+      "score": 3
+    },
+    {
+      "error": "Substitution: 'compré' to 'compre' at position 4",
+      "reason": "Missing accent changes the tense from first person past ('I bought') to present subjunctive ('that I buy'), but in context it is clear and does not derail the meaning.",
+      "score": 2
+    },
+    {
+      "error": "Substitution: 'duplicó' to 'duplico' at position 9",
+      "reason": "Missing accent changes tense from third person past ('it duplicated') to first person present ('I duplicate'), but in context the meaning is still understandable and not derailed.",
+      "score": 2
+    },
+    {
+      "error": "Substitution: 'sé' to 'se' at position 14",
+      "reason": "Missing accent changes from 'I know' to the reflexive pronoun 'se', which could cause confusion, but in context it is still understandable and does not derail the meaning.",
+      "score": 2
+    }
+  ]
+}

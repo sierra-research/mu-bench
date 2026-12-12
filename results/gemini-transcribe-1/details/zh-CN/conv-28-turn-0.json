@@ -1,0 +1,27 @@
+{
+  "gold": "你好。",
+  "predicted": "鸟",
+  "unintelligible": false,
+  "wer": 1.0,
+  "werEdits": 2,
+  "werRefWords": 2,
+  "werNormalizedGold": "你好",
+  "werNormalizedPredicted": "鸟",
+  "significantWer": 1,
+  "majorErrorsCount": 2,
+  "totalWordsCount": 2,
+  "sigWerNormalizedGold": "你 好",
+  "sigWerNormalizedPredicted": "鸟",
+  "sigWerErrors": [
+    {
+      "error": "Substitution: '你' to '鸟' at position 0",
+      "reason": "'你' means 'you' and '鸟' means 'bird' in Chinese; this substitution completely changes the meaning of the sentence and makes it incoherent.",
+      "score": 1
+    },
+    {
+      "error": "Deletion: '好' at position 1",
+      "reason": "'好' means 'good' or 'hello' in this context; omitting it removes the greeting, further derailing the intended meaning.",
+      "score": 1
+    }
+  ]
+}

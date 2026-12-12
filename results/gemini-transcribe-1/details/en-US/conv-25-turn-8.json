@@ -1,0 +1,22 @@
+{
+  "gold": "That would be 1 2 1 2 1 2 3 4 5 6 7.",
+  "predicted": "That would be 1221234567.",
+  "unintelligible": false,
+  "wer": 0.07142857142857142,
+  "werEdits": 1,
+  "werRefWords": 14,
+  "werNormalizedGold": "that would be one two one two one two three four five six seven",
+  "werNormalizedPredicted": "that would be one two two one two three four five six seven",
+  "significantWer": 1,
+  "majorErrorsCount": 1,
+  "totalWordsCount": 14,
+  "sigWerNormalizedGold": "that would be one two one two one two three four five six seven",
+  "sigWerNormalizedPredicted": "that would be one two two one two three four five six seven",
+  "sigWerErrors": [
+    {
+      "error": "Deletion: 'one' at position 5",
+      "reason": "The omission of 'one' in the repeated sequence changes the pattern of numbers, which could be important if the sequence is meant to be exact (such as in a code or list). This is a significant error as it alters the intended sequence.",
+      "score": 1
+    }
+  ]
+}
