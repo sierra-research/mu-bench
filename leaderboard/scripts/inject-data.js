@@ -139,8 +139,10 @@ export function getProviderScore(provider, metricKey, locale) {
                 : null;
         });
         if (scores.some(s => s === null)) return null;
-        const avg = scores.reduce((a, b) => a + b, 0) / scores.length;
-        return Math.round(avg * 100) / 100;
+        // Return the unrounded mean: METRICS[key].format does display rounding.
+        // Rounding here to two decimals snapped fractional metrics (WER, UER)
+        // to whole percents, so 0.1461 rendered as "15.0%" and sorted as a tie.
+        return scores.reduce((a, b) => a + b, 0) / scores.length;
     }
 
     const result = provider.localeResults[locale];
