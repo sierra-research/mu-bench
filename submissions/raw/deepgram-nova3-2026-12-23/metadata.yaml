@@ -1,0 +1,12 @@
+model: Nova-3
+organization: Deepgram
+version: '2026-12-23'
+date: '2026-12-23'
+notes: 'Deepgram Nova-3 via the hosted batch REST API (https://api.deepgram.com/v1/listen), request config identical to the official mu-bench Nova-3 harness: model=nova-3, language={en-US, es, tr, vi, zh}, punctuate=true, smart_format=false. Locales: en-US, es-MX, tr-TR, vi-VN, zh-CN. Latency measured sequentially (concurrency 1) from SF macOS laptop, residential.'
+config:
+  beamSize: default
+  languageHint: default
+  customVocabulary: default
+  noiseSuppression: default
+  domainAdaptation: default
+  keywordBoosting: default
