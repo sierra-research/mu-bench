@@ -341,9 +341,21 @@ def main():
                 doc = json.load(f)
         else:
             doc = {}
+        # The paper widget indexes both axes of every matrix by the shared
+        # provider list. A different metric can rank the same providers differently.
+        metrics = doc.setdefault("metrics", {})
+        previous = [p["id"] for p in doc.get("providers", [])]
+        if previous != ranked and metrics.keys() - {args.metric}:
+            if len(previous) != len(ranked) or set(previous) != set(ranked):
+                parser.error("Cannot merge metrics with different providers. Use a separate --output-json file.")
+            order = [previous.index(p) for p in ranked]
+            for metric, data in metrics.items():
+                if metric != args.metric:
+                    matrix = data["pairwise"]
+                    data["pairwise"] = [[matrix[i][j] for j in order] for i in order]
+
         doc["providers"] = [{"id": p, "name": SHORT_NAMES[p]} for p in ranked]
-        doc.setdefault("metrics", {})
-        doc["metrics"][args.metric] = {
+        metrics[args.metric] = {
             "means": {p: round(means[p], 4) for p in ranked},
             "pairwise": pairwise_matrix,
             "numUtterances": len(sorted_keys),
