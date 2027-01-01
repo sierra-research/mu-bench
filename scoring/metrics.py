@@ -16,6 +16,7 @@ directly rather than being silently dropped.
 """
 
 import re
+from collections import deque
 from dataclasses import dataclass
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -336,6 +337,190 @@ def compute_simple_wer(rows: List[TranscriptRow]) -> List[WERResult]:
     return results
 
 
+_ERROR_TYPE_RE = re.compile(r"^\s*(substitution|deletion|insertion)\b", re.IGNORECASE)
+_ERROR_POS_RE = re.compile(r"at position (\d+)")
+
+
+def _extract_alignment_errors(
+    ref_words: List[str],
+    hyp_words: List[str],
+    alignment: List[Any],
+) -> List[Dict[str, Any]]:
+    """Expand jiwer AlignmentChunks into one error dict per edit operation."""
+    errors: List[Dict[str, Any]] = []
+    for chunk in alignment:
+        if chunk.type == "substitute":
+            ref_len = max(0, chunk.ref_end_idx - chunk.ref_start_idx)
+            hyp_len = max(0, chunk.hyp_end_idx - chunk.hyp_start_idx)
+            shared = min(ref_len, hyp_len)
+            for offset in range(shared):
+                ref_pos = chunk.ref_start_idx + offset
+                hyp_pos = chunk.hyp_start_idx + offset
+                ref_word = ref_words[ref_pos] if ref_pos < len(ref_words) else ""
+                hyp_word = hyp_words[hyp_pos] if hyp_pos < len(hyp_words) else ""
+                errors.append(
+                    {
+                        "error": f"Substitution: '{ref_word}' to '{hyp_word}' at position {ref_pos}",
+                        "type": "substitution",
+                        "position": ref_pos,
+                        "truth_word": ref_word,
+                        "hyp_word": hyp_word,
+                    }
+                )
+            for ref_pos in range(chunk.ref_start_idx + shared, chunk.ref_end_idx):
+                ref_word = ref_words[ref_pos] if ref_pos < len(ref_words) else ""
+                errors.append(
+                    {
+                        "error": f"Deletion: '{ref_word}' at position {ref_pos}",
+                        "type": "deletion",
+                        "position": ref_pos,
+                        "truth_word": ref_word,
+                    }
+                )
+            ins_pos = chunk.ref_start_idx + shared
+            for hyp_pos in range(chunk.hyp_start_idx + shared, chunk.hyp_end_idx):
+                hyp_word = hyp_words[hyp_pos] if hyp_pos < len(hyp_words) else ""
+                errors.append(
+                    {
+                        "error": f"Insertion: '{hyp_word}' at position {ins_pos}",
+                        "type": "insertion",
+                        "position": ins_pos,
+                        "hyp_word": hyp_word,
+                    }
+                )
+        elif chunk.type == "delete":
+            for ref_pos in range(chunk.ref_start_idx, chunk.ref_end_idx):
+                ref_word = ref_words[ref_pos] if ref_pos < len(ref_words) else ""
+                errors.append(
+                    {
+                        "error": f"Deletion: '{ref_word}' at position {ref_pos}",
+                        "type": "deletion",
+                        "position": ref_pos,
+                        "truth_word": ref_word,
+                    }
+                )
+        elif chunk.type == "insert":
+            for hyp_pos in range(chunk.hyp_start_idx, chunk.hyp_end_idx):
+                hyp_word = hyp_words[hyp_pos] if hyp_pos < len(hyp_words) else ""
+                errors.append(
+                    {
+                        "error": f"Insertion: '{hyp_word}' at position {chunk.ref_start_idx}",
+                        "type": "insertion",
+                        "position": chunk.ref_start_idx,
+                        "hyp_word": hyp_word,
+                    }
+                )
+    return errors
+
+
+def _match_scored_errors(
+    errors: List[Dict[str, Any]],
+    scored_errors_from_llm: List[Any],
+) -> List[Dict[str, Any]]:
+    """Match LLM-scored items back to the full ordered alignment error list.
+
+    Uses FIFO queues keyed first by exact ``error`` string, then by
+    ``(type, position)``, and finally by ``position``, so multiple errors
+    sharing a reference position (e.g., consecutive insertions or an
+    insertion followed by a substitution) never collide or get dropped.
+    Any remaining unmatched errors fall back in order over remaining
+    unmatched LLM entries that do not declare a conflicting position.
+    """
+    by_exact: Dict[str, deque[int]] = {}
+    by_type_pos: Dict[Tuple[str, int], deque[int]] = {}
+    by_pos: Dict[int, deque[int]] = {}
+
+    for idx, err in enumerate(errors):
+        by_exact.setdefault(err["error"], deque()).append(idx)
+        by_type_pos.setdefault((err["type"], err["position"]), deque()).append(idx)
+        by_pos.setdefault(err["position"], deque()).append(idx)
+
+    matched_errors: Dict[int, Dict[str, Any]] = {}
+    matched_llm: set[int] = set()
+
+    def _claim(queue: Optional[deque[int]]) -> Optional[int]:
+        if not queue:
+            return None
+        while queue:
+            cand = queue.popleft()
+            if cand not in matched_errors:
+                return cand
+        return None
+
+    def _record_match(err_idx: int, llm_idx: int, scored_err: Dict[str, Any]) -> None:
+        err_copy = errors[err_idx].copy()
+        err_copy["score"] = scored_err.get("score", 2)
+        err_copy["reason"] = scored_err.get("reason", "")
+        matched_errors[err_idx] = err_copy
+        matched_llm.add(llm_idx)
+
+    # Pass 1: exact error string match (FIFO)
+    for llm_idx, scored_err in enumerate(scored_errors_from_llm):
+        if not isinstance(scored_err, dict) or not isinstance(scored_err.get("error"), str):
+            continue
+        err_idx = _claim(by_exact.get(scored_err["error"]))
+        if err_idx is not None:
+            _record_match(err_idx, llm_idx, scored_err)
+
+    # Pass 2: (type, position) match (FIFO)
+    for llm_idx, scored_err in enumerate(scored_errors_from_llm):
+        if llm_idx in matched_llm or not isinstance(scored_err, dict) or not isinstance(scored_err.get("error"), str):
+            continue
+        error_str = scored_err["error"]
+        type_match = _ERROR_TYPE_RE.search(error_str)
+        pos_match = _ERROR_POS_RE.search(error_str)
+        if type_match and pos_match:
+            err_idx = _claim(by_type_pos.get((type_match.group(1).lower(), int(pos_match.group(1)))))
+            if err_idx is not None:
+                _record_match(err_idx, llm_idx, scored_err)
+
+    # Pass 3: position-only match (FIFO)
+    for llm_idx, scored_err in enumerate(scored_errors_from_llm):
+        if llm_idx in matched_llm or not isinstance(scored_err, dict) or not isinstance(scored_err.get("error"), str):
+            continue
+        pos_match = _ERROR_POS_RE.search(scored_err["error"])
+        if pos_match:
+            err_idx = _claim(by_pos.get(int(pos_match.group(1))))
+            if err_idx is not None:
+                _record_match(err_idx, llm_idx, scored_err)
+
+    # Positional fallback for remaining unmatched errors, never allowing an
+    # unmatched LLM item with an explicit conflicting position to bleed across.
+    unmatched_llm_items: List[Tuple[Optional[int], Dict[str, Any]]] = []
+    for llm_idx, scored_err in enumerate(scored_errors_from_llm):
+        if llm_idx in matched_llm or not isinstance(scored_err, dict):
+            continue
+        error_str = scored_err.get("error")
+        pos_match = _ERROR_POS_RE.search(error_str) if isinstance(error_str, str) else None
+        parsed_pos = int(pos_match.group(1)) if pos_match else None
+        unmatched_llm_items.append((parsed_pos, scored_err))
+
+    used_fallback: set[int] = set()
+    scored_errors_list: List[Dict[str, Any]] = []
+    for idx, err in enumerate(errors):
+        if idx in matched_errors:
+            scored_errors_list.append(matched_errors[idx])
+            continue
+        err_copy = err.copy()
+        fallback_item = None
+        for fb_idx, (parsed_pos, candidate) in enumerate(unmatched_llm_items):
+            if fb_idx in used_fallback:
+                continue
+            if parsed_pos is None or parsed_pos == err["position"]:
+                fallback_item = candidate
+                used_fallback.add(fb_idx)
+                break
+        if fallback_item is not None:
+            err_copy["score"] = fallback_item.get("score", 2)
+            err_copy["reason"] = fallback_item.get("reason", "")
+        else:
+            err_copy["score"] = 2
+            err_copy["reason"] = "infra_error"
+        scored_errors_list.append(err_copy)
+
+    return scored_errors_list
+
+
 def compute_significant_wer(
     rows: List[TranscriptRow],
     num_workers: int = 8,
@@ -348,7 +533,7 @@ def compute_significant_wer(
     """
     _, SIGNIFICANT_WORD_ERRORS_PROMPT = _load_prompts()
     # Find word-level errors and prepare scoring prompts
-    error_scoring_prompts: List[Tuple[int, str, Dict[int, Dict[str, Any]]]] = []
+    error_scoring_prompts: List[Tuple[int, str, List[Dict[str, Any]]]] = []
     row_idx_to_result: Dict[int, SignificantWERResult] = {}
 
     for row_idx, r in enumerate(rows):
@@ -370,44 +555,11 @@ def compute_significant_wer(
         ref_words = norm_g.split()
         hyp_words = norm_p.split()
 
-        errors = []
+        errors: List[Dict[str, Any]] = []
         if result.alignments and len(result.alignments) > 0:
-            for chunk in result.alignments[0]:
-                if chunk.type == "substitute":
-                    ref_word = ref_words[chunk.ref_start_idx] if chunk.ref_start_idx < len(ref_words) else ""
-                    hyp_word = hyp_words[chunk.hyp_start_idx] if chunk.hyp_start_idx < len(hyp_words) else ""
-                    errors.append(
-                        {
-                            "error": f"Substitution: '{ref_word}' to '{hyp_word}' at position {chunk.ref_start_idx}",
-                            "type": "substitution",
-                            "position": chunk.ref_start_idx,
-                            "truth_word": ref_word,
-                            "hyp_word": hyp_word,
-                        }
-                    )
-                elif chunk.type == "delete":
-                    ref_word = ref_words[chunk.ref_start_idx] if chunk.ref_start_idx < len(ref_words) else ""
-                    errors.append(
-                        {
-                            "error": f"Deletion: '{ref_word}' at position {chunk.ref_start_idx}",
-                            "type": "deletion",
-                            "position": chunk.ref_start_idx,
-                            "truth_word": ref_word,
-                        }
-                    )
-                elif chunk.type == "insert":
-                    hyp_word = hyp_words[chunk.hyp_start_idx] if chunk.hyp_start_idx < len(hyp_words) else ""
-                    errors.append(
-                        {
-                            "error": f"Insertion: '{hyp_word}' at position {chunk.ref_start_idx}",
-                            "type": "insertion",
-                            "position": chunk.ref_start_idx,
-                            "hyp_word": hyp_word,
-                        }
-                    )
+            errors = _extract_alignment_errors(ref_words, hyp_words, result.alignments[0])
 
         if errors:
-            position_to_error = {err["position"]: err for err in errors}
             error_descriptions = []
             for err in errors:
                 error_descriptions.append(
@@ -417,7 +569,7 @@ def compute_significant_wer(
             prompt = SIGNIFICANT_WORD_ERRORS_PROMPT.format(
                 expected_transcript=norm_g, actual_transcript=norm_p, errors=errors_str
             )
-            error_scoring_prompts.append((row_idx, prompt, position_to_error))
+            error_scoring_prompts.append((row_idx, prompt, errors))
         else:
             total_words = len(norm_g.split()) if norm_g else 0
             row_idx_to_result[row_idx] = SignificantWERResult(
@@ -433,7 +585,7 @@ def compute_significant_wer(
             )
 
     # Score errors via LLM
-    row_idx_to_scored_errors: Dict[int, List[Dict[str, Any]]] = {}
+    row_idx_to_scored_errors: Dict[int, Optional[List[Dict[str, Any]]]] = {}
 
     if error_scoring_prompts:
         print(
@@ -448,41 +600,11 @@ def compute_significant_wer(
             responses = get_responses(prompts, num_workers=num_workers, response_format=SIGNIFICANT_WER_SCHEMA)
             loaded = load_responses(responses)
 
-            for j, (row_idx, _, position_to_error) in enumerate(chunk):
+            for j, (row_idx, _, errors) in enumerate(chunk):
                 if j < len(loaded) and loaded[j] is not None:
                     resp = loaded[j]
-                    if isinstance(resp, dict) and "scores" in resp:
-                        scored_errors_from_llm = resp["scores"]
-                        scored_errors_list = []
-
-                        for scored_err in scored_errors_from_llm:
-                            if isinstance(scored_err, dict) and "error" in scored_err:
-                                error_str = scored_err["error"]
-                                pos_match = re.search(r"at position (\d+)", error_str)
-                                if pos_match:
-                                    pos = int(pos_match.group(1))
-                                    if pos in position_to_error:
-                                        err_copy = position_to_error[pos].copy()
-                                        err_copy["score"] = scored_err.get("score", 2)
-                                        err_copy["reason"] = scored_err.get("reason", "")
-                                        scored_errors_list.append(err_copy)
-                                        continue
-
-                        # Fallback to order if position matching failed
-                        if len(scored_errors_list) != len(position_to_error):
-                            scored_errors_list = []
-                            positions = sorted(position_to_error.keys())
-                            for idx, pos in enumerate(positions):
-                                err_copy = position_to_error[pos].copy()
-                                if idx < len(scored_errors_from_llm) and isinstance(scored_errors_from_llm[idx], dict):
-                                    err_copy["score"] = scored_errors_from_llm[idx].get("score", 2)
-                                    err_copy["reason"] = scored_errors_from_llm[idx].get("reason", "")
-                                else:
-                                    err_copy["score"] = 2
-                                    err_copy["reason"] = "infra_error"
-                                scored_errors_list.append(err_copy)
-
-                        row_idx_to_scored_errors[row_idx] = scored_errors_list
+                    if isinstance(resp, dict) and isinstance(resp.get("scores"), list):
+                        row_idx_to_scored_errors[row_idx] = _match_scored_errors(errors, resp["scores"])
                     else:
                         row_idx_to_scored_errors[row_idx] = None
                 else:
@@ -494,7 +616,7 @@ def compute_significant_wer(
             )
 
     # Build final results for rows with errors
-    for row_idx, _, position_to_error in error_scoring_prompts:
+    for row_idx, _, _ in error_scoring_prompts:
         r = rows[row_idx]
         norm_g = tokenize_for_alignment(r.gold, r.locale)
         norm_p = tokenize_for_alignment(r.predicted, r.locale)
